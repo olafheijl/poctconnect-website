@@ -1,0 +1,17 @@
+---
+interface Props { title: string; description: string; }
+import 'material-design-lite/material.min.css';
+import '../styles/legacy.css';
+import '../styles/responsive.css';
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/img/favicon.png" /><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700" /><title>{title}</title>
+  </head>
+  <body class="index home"><slot /></body>
+</html>

@@ -1,0 +1,30 @@
+/* Original desktop geometry; native menu behavior replaces legacy jQuery/MDL JS. */
+.mdl-layout__header { display: flex; color: #000; flex-shrink: 0; }
+.mdl-layout__header-row { min-height: 64px; }
+.mdl-layout-title { display: block; }
+.mdl-layout__content { scroll-behavior: smooth; }
+.menu-toggle { border: 0; background: transparent; font-size: 42px; cursor: pointer; padding: 0 8px; line-height: 48px; }
+#navigation_close { border: 0; background: transparent; color: white; font-size: 48px; cursor: pointer; }
+.mdl-layout__drawer.is-visible { width: 100%; max-width: 100%; }
+.mdl-layout__drawer { overflow-y: auto; }
+:focus-visible { outline: 3px solid #2f6763; outline-offset: 3px; }
+@media (max-width: 839px) {
+  .mdl-layout__header-row .mdl-layout-spacer a { margin-right: 20px; }
+  .mdl-layout-title { width: 220px; }
+  #section_banner .mdl-cell--8-col h1 { position: relative; margin-top: 260px; }
+  #section_banner .mdl-grid { min-height: 0; }
+  #section_wat-anderen-zeggen ul { padding: 0; }
+}
+@media (max-width: 479px) {
+  h1 { font-size: 34px; line-height: 42px; }
+  .mdl-layout-title { width: 160px; max-width: 100%; }
+  .mdl-layout__header-row { margin: 12px auto; }
+  .mdl-layout__header-row .mdl-layout-spacer a { margin-right: 8px; padding: 0 10px; }
+  .menu-toggle { font-size: 32px; }
+  #section_banner .mdl-cell--8-col h1 { margin-top: 240px; }
+  #section_waarom p { width: 85%; }
+  #section_veelgestelde-vragen h2 { float: none; }
+  .text input, .textarea textarea { width: 96%; box-sizing: border-box; }
+  #section_laboratoria li { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .mdl-layout__content { scroll-behavior: auto; } }
