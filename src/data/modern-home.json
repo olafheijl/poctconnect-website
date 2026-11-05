@@ -1,0 +1,134 @@
+{
+  "hero": {
+    "eyebrow": "Connectiviteit voor decentrale diagnostiek",
+    "title": "Decentrale point of care instrumenten veilig elektronisch verbonden",
+    "intro": "Een veilig en open connectiviteitsplatform tussen uw POCT-instrumenten, middleware en LIS.",
+    "action": "Plan een demo",
+    "secondary": "Ontdek poctConnect",
+    "titleLead": "Decentrale point of care instrumenten.",
+    "titleAccent": "Veilig elektronisch verbonden."
+  },
+  "news": {
+    "title": "Actueel",
+    "paragraphs": [
+      "Als laboratorium eenvoudig en veilig POCT uitslagen ontvangen en de resultaten automatisch naar uw huisartsen sturen? Dat kan met het connectiviteitsplatform van poctConnect. Met ons systeem voldoet u aan de POCT- richtlijn voor huisartsenzorg. Neem contact met ons op voor een demo! Bel: 085 065 37 42",
+      "Ondersteuning nodig? Neem contact op met de servicedesk: 085 130 16 39"
+    ]
+  },
+  "intro": {
+    "eyebrow": "01 / Het platform",
+    "title": "Alle verbindingen. Eén overzicht.",
+    "paragraphs": [
+      "poctConnect biedt een veilig en open connectiviteitsplatform voor al uw decentraal geplaatste POCTinstrumenten en werkt onafhankelijk van instrumenten middleware leverancier. poctConnect verbindt uw decentrale POCT-instrumenten direct (bi-directioneel) met uw POCT-middleware en LIS.",
+      "Met poctConnect kunt u als laboratorium uw decentrale operators (huisartsassistenten) en patiënten identificeren en u bewaakt de kwaliteit van de uitslagen en instrumenten. poctConnect werkt met alle gangbare POCT-instrumenten en –middleware.",
+      "U maakt met poctConnect decentrale diagnostiek beheersbaar en voorkomt handmatige verwerking van uitslagen."
+    ]
+  },
+  "chain": {
+    "eyebrow": "02 / De verbinding",
+    "title": "poctConnect keten",
+    "description": "Van de huisartsenpraktijk naar het laboratorium en terug."
+  },
+  "laboratories": {
+    "eyebrow": "03 / Voor laboratoria",
+    "title": "Decentrale diagnostiek, centraal beheersbaar.",
+    "paragraphs": [
+      "Laboratoria plaatsen steeds vaker point of care (POCT) instrumenten in de eerstelijn. Dit heeft veel voordelen voor zowel patiënt als zorgverlener en helpt u als laboratorium uw relatie met de eerstelijn te verbeteren. De dagelijkse praktijk bij het plaatsen van POCTinstrumenten in de eerstelijn is dat dit gepaard gaat met veel handmatige verwerking van uitslagen door u als laboratorium. POCT-instrumenten zijn veelal niet elektronisch verbonden met het laboratorium.",
+      "Om handmatige verwerking van uitslagen te voorkomen en veilig en efficiënt te werken wilt u uw POCT-instrumenten elektronisch koppelen aan uw POCT-middleware en LIS. Daarnaast wilt u als laboratorium werken conform de “Richtlijn Point of care testing (POCT) in de huisartsenzorg” opgesteld door NVKC, NVMM, SAN en NHG. PoctConnect biedt hiervoor de oplossing."
+    ]
+  },
+  "benefits": {
+    "eyebrow": "04 / Waarom poctConnect",
+    "title": "Verbinding die verder gaat.",
+    "items": [
+      {
+        "title": "Testuitslagen digitaal ontvangen",
+        "icon": "results"
+      },
+      {
+        "title": "Operator- en patiëntidentificatie",
+        "icon": "identity"
+      },
+      {
+        "title": "Werken conform de POCT-richtlijnen",
+        "icon": "shield"
+      },
+      {
+        "title": "Gebruikersvriendelijke interface",
+        "icon": "interface"
+      },
+      {
+        "title": "POCT-instrument onafhankelijk",
+        "icon": "instrument"
+      },
+      {
+        "title": "Gekoppeld met labsystemen",
+        "icon": "network"
+      }
+    ]
+  },
+  "testimonial": {
+    "eyebrow": "05 / Uit de praktijk",
+    "title": "Wat anderen zeggen over poctConnect",
+    "paragraphs": [
+      "\"Het Praktijklab staat voor point of care testing in de huisartsenpraktijk. Essentieel hierbij is een veilige en stabiele koppeling tussen de point of care apparatuur bij onze huisartsen, ons laboratorium en het informatiesysteem van de huisarts.",
+      "Hierdoor komen uitslagen ook direct op ons lab binnen, wat ons in staat stelt om de kwaliteit van de POCT-procedures en -gebruikers op afstand te monitoren. En de huisarts heeft na het uitvoeren van de test direct de uitslag in het dossier van de patiënt staan. poctConnect helpt ons hier perfect mee.\""
+    ],
+    "author": "Annelie Verweij",
+    "role": "point of care coördinator Saltro"
+  },
+  "logos": [
+    {
+      "src": "/media/images/logo-meander.jpg",
+      "alt": "Meander Medisch Centrum"
+    },
+    {
+      "src": "/media/images/logo-saltro.png",
+      "alt": "Saltro"
+    },
+    {
+      "src": "/media/images/logo-maasziekenhuis.png",
+      "alt": "Maasziekenhuis Pantein"
+    },
+    {
+      "src": "/media/images/atal_medial_Logo.webp",
+      "alt": "Atalmedial"
+    },
+    {
+      "src": "/media/images/logo-unilabs.svg",
+      "alt": "Unilabs"
+    }
+  ],
+  "faq": {
+    "eyebrow": "06 / Goed om te weten",
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Hoe weet ik of mijn point of care instrumenten werken met poctConnect?",
+        "answer": "Als uw point of care instrumenten een netwerkaansluiting hebben en kunnen communiceren met Poct-middleware kunt u gebruik maken van poctConnect."
+      },
+      {
+        "question": "Wat heeft de decentrale locatie nodig om te kunnen werken met poctConnect?",
+        "answer": "Op de decentrale locatie waar het point of care instrument zich bevindt is een vrije netwerkpoort met internet toegang nodig. poctConnect communiceert via het internet met uw point of care middleware en labsystemen."
+      },
+      {
+        "question": "Hoe veilig is poctConnect?",
+        "answer": "Onze poctConnect oplossing bouwt een beveiligde verbinding op tussen uw decentrale point of care instrument en het laboratorium. Daarnaast draait poctConnect in een ISO27001 gecertificeerd hosting center. Tevens is de oplossing 2-factor beveiligd."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "07 / Contact",
+    "title": "Laten we de verbinding maken.",
+    "intro": "Vragen over poctConnect of een demo aanvragen? Neem contact met ons op.",
+    "email": "info@nextdrive.nl",
+    "phone": "085 065 37 42",
+    "phoneHref": "+31850653742",
+    "supportPhone": "085 130 16 39",
+    "supportPhoneHref": "+31851301639",
+    "supportEmail": "servicedesk@nextdrive.nl",
+    "address": ["GREENIB Business Park", "Oosteinde 34", "2361 HE Warmond"],
+    "postal": ["Postbus 9", "2360 AA Warmond", "Nederland"],
+    "registration": "57151644"
+  }
+}

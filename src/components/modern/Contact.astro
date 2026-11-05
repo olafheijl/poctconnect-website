@@ -1,0 +1,54 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import ContactForm from './ContactForm.astro';
+---
+
+<section class="section contact" id="contact">
+  <div class="container contact-layout">
+    <div>
+      <SectionHeading eyebrow={content.contact.eyebrow} title={content.contact.title}>
+        <p>{content.contact.intro}</p>
+      </SectionHeading>
+      <a class="contact-email" href={`mailto:${content.contact.email}`}>
+        {content.contact.email}
+        <Icon name="arrow" />
+      </a>
+      <a class="contact-phone" href={`tel:${content.contact.phoneHref}`}>
+        {content.contact.phone}
+      </a>
+      <div class="contact-details">
+        <div>
+          <h3>Kantoor</h3>
+          <address>
+            {content.contact.address.map((line) => (
+              <>
+                {line}
+                <br />
+              </>
+            ))}
+          </address>
+        </div>
+        <div>
+          <h3>Postadres</h3>
+          <address>
+            {content.contact.postal.map((line) => (
+              <>
+                {line}
+                <br />
+              </>
+            ))}
+          </address>
+        </div>
+        <div class="support-details">
+          <h3>Servicedesk poctConnect</h3>
+          <a href={`tel:${content.contact.supportPhoneHref}`}>{content.contact.supportPhone}</a>
+          <a href={`mailto:${content.contact.supportEmail}`}>{content.contact.supportEmail}</a>
+        </div>
+      </div>
+      <p class="registration">Handelsregister {content.contact.registration}</p>
+    </div>
+    <ContactForm />
+  </div>
+</section>

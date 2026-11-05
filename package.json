@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node tests/site.test.mjs",
+    "check": "astro check",
+    "format": "prettier --write src/components/modern src/layouts/ModernLayout.astro src/pages/index.astro src/data/modern-home.json src/data/icon-paths.ts src/styles/modern.css tests docs/modern-ontwerp.md README.md package.json",
+    "format:check": "prettier --check src/components/modern src/layouts/ModernLayout.astro src/pages/index.astro src/data/modern-home.json src/data/icon-paths.ts src/styles/modern.css tests docs/modern-ontwerp.md README.md package.json"
   },
   "dependencies": {
     "astro": "^5.0.0",
@@ -14,5 +18,11 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "prettier": "^3.9.10",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3"
   }
 }

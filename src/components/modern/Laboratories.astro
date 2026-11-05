@@ -1,0 +1,42 @@
+---
+import content from '../../data/modern-home.json';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section laboratory" id="laboratoria">
+  <div class="container split-grid">
+    <div class="lab-visual">
+      <img
+        src="/media/images/poct-gebruikers.jpg"
+        alt="Zorgverlener en patiënt bij een point of care onderzoek"
+        width="1690"
+        height="663"
+        loading="lazy"
+      />
+      <div class="lab-caption">
+        <span class="eyebrow">VOOR DE EERSTELIJN</span>
+        <p>
+          Dicht bij de patiënt.
+          <br />
+          <strong>Verbonden met uw lab.</strong>
+        </p>
+      </div>
+      <img
+        class="lab-instrument"
+        src="/media/images/poct3.png"
+        alt="Bloedafname met een vingerprik"
+        width="758"
+        height="363"
+        loading="lazy"
+      />
+    </div>
+    <div>
+      <SectionHeading eyebrow={content.laboratories.eyebrow} title={content.laboratories.title} />
+      <div class="prose">
+        {content.laboratories.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

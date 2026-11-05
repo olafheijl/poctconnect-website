@@ -1,0 +1,49 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+---
+
+<section class="section platform" id="poctconnect" aria-labelledby="platform-title">
+  <div class="container split-grid">
+    <div>
+      <p class="eyebrow">{content.intro.eyebrow}</p>
+      <h2 id="platform-title">{content.intro.title}</h2>
+      <div class="prose">
+        {content.intro.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+      <a class="inline-link" href="#poctconnect-keten">
+        Zo werkt de verbinding
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="instrument-composition">
+      <div class="image-index">
+        IN DE PRAKTIJK <span>01 — 02</span>
+      </div>
+      <img
+        class="instrument-large"
+        src="/media/images/poct1.jpg"
+        alt="QuikRead go point of care instrument"
+        width="575"
+        height="477"
+        loading="lazy"
+      />
+      <div class="instrument-bottom">
+        <span>
+          Uw instrumenten.
+          <br />
+          <strong>Direct verbonden.</strong>
+        </span>
+        <img
+          src="/media/images/poct2.png"
+          alt="Point of care instrument met testbuisjes"
+          width="890"
+          height="380"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>

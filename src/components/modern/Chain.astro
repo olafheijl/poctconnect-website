@@ -1,0 +1,60 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section chain-section" id="poctconnect-keten">
+  <div class="container">
+    <div class="section-intro">
+      <SectionHeading eyebrow={content.chain.eyebrow} title={content.chain.title}>
+        <p>{content.chain.description}</p>
+      </SectionHeading>
+      <span class="small-label">BI-DIRECTIONELE VERBINDING</span>
+    </div>
+    <div
+      class="chain-steps"
+      aria-label="Huisartsenpraktijk verbonden met poctConnect, middleware en LIS"
+    >
+      <div>
+        <Icon name="instrument" />
+        <span>01</span>
+        <h3>POCT-instrument</h3>
+        <p>Bij de huisarts</p>
+      </div>
+      <span class="chain-connector" aria-hidden="true">
+        ↔
+      </span>
+      <div class="chain-core">
+        <Icon name="network" />
+        <span>02</span>
+        <h3>poctConnect</h3>
+        <p>Veilig elektronisch verbonden</p>
+      </div>
+      <span class="chain-connector" aria-hidden="true">
+        ↔
+      </span>
+      <div>
+        <Icon name="results" />
+        <span>03</span>
+        <h3>Middleware & LIS</h3>
+        <p>Bij het laboratorium</p>
+      </div>
+    </div>
+    <details class="technical-diagram">
+      <summary>
+        Bekijk het volledige ketenschema
+        <Icon name="plus" />
+      </summary>
+      <div>
+        <img
+          src="/media/images/poct-keten.png"
+          alt="Oorspronkelijk ketenschema van poctConnect met huisarts, display en router, laboratorium en de gekoppelde informatiesystemen"
+          width="1133"
+          height="707"
+          loading="lazy"
+        />
+      </div>
+    </details>
+  </div>
+</section>

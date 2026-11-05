@@ -1,0 +1,28 @@
+<form class="contact-form" aria-describedby="form-note">
+  <h3>Stel uw vraag</h3>
+  <div class="form-row">
+    <div>
+      <label for="name">Naam</label>
+      <input id="name" name="name" autocomplete="name" required />
+    </div>
+    <div>
+      <label for="email">E-mailadres</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+  <label for="message">Bericht</label>
+  <textarea id="message" name="message" rows="5" required></textarea>
+  <p class="form-note" id="form-note">
+    Dit voorbeeldformulier is nog niet aangesloten. Mail uw vraag naar{' '}
+    <a href="mailto:info@nextdrive.nl">info@nextdrive.nl</a> of bel{' '}
+    <a href="tel:+31850653742">085 065 37 42</a>.
+  </p>
+  <button type="submit" class="button button-dark" disabled>
+    Bericht verzenden <span aria-hidden="true">↗</span>
+  </button>
+</form>
+<script>
+  document
+    .querySelector('.contact-form')
+    ?.addEventListener('submit', (event) => event.preventDefault());
+</script>

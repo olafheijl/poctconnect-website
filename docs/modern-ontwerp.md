@@ -1,0 +1,72 @@
+# Modern ontwerp — vergelijkingsversie
+
+Branch: design/modern-homepage. Gebaseerd op de goedgekeurde reconstructie op
+develop/astro-homepage; die branch blijft ongewijzigd. Niet gepubliceerd.
+
+## Bekijken
+
+```sh
+git switch design/modern-homepage
+npm ci
+npm run dev
+```
+
+- http://localhost:4321/: nieuw ontwerp
+- http://localhost:4321/vergelijk/origineel/: oorspronkelijke reconstructie
+
+Gebruik voor beide dezelfde venstergrootte en 100% browserzoom. Onderaan het nieuwe
+ontwerp staat een link naar de oude versie. De vergelijkingsroute kan later verdwijnen.
+
+## Ontwerp
+
+Donkergroen en mint, lichte achtergrond, grotere koppen, rustigere tekstkolommen,
+nieuw ontworpen SVG-iconen en dezelfde productfoto's en bestaande klantlogo's.
+Een schematische verbinding vat de keten samen; het oorspronkelijke volledige
+ketenschema blijft uitklapbaar beschikbaar. Alle oorspronkelijke navigatieankers
+blijven bestaan. De FAQ gebruikt native HTML details/summary.
+
+De oorspronkelijke inhoudelijke uitleg, vragen, antwoorden en Saltro-referentie
+zijn behouden. Korte nieuwe koppen en introductieteksten brengen hiërarchie aan;
+er zijn geen nieuwe klanten, statistieken of productfunctionaliteiten verzonnen.
+De typefout in het oorspronkelijke servicedesk-mailto is gecorrigeerd naar het
+zichtbare adres servicedesk@nextdrive.nl.
+
+## Techniek
+
+Statisch Astro. De pagina composeert afzonderlijke sectiecomponenten. Semantische
+HTML, één h1, skiplink, zichtbare toetsenbordfocus, reduced-motion-ondersteuning,
+responsive grid en een mobiel menu met aria-expanded en Escape-bediening.
+CSS-tokens regelen kleuren, breedtes en tussenruimtes. Het moderne ontwerp gebruikt
+geen Material Design Lite, jQuery, remote fonts of nieuwe frontend-runtimebibliotheken.
+Het legacy-ontwerp houdt zijn eigen layout en styles; beide CSS-bundels zijn gescheiden.
+
+src/data/modern-home.json bevat gestructureerde inhoud (paragrafen, voordelen,
+FAQ en contactgegevens), zonder rauwe HTML. Geschikt als uitgangspunt voor Pages CMS;
+het CMS is nog niet gekoppeld. Iconen zijn lokale SVG-paden met buildvalidatie op naam.
+Typecontrole, formatterconfiguratie en tests staan in de repository.
+
+## Functionele grenzen
+
+- Alle Login-links blijven absoluut naar https://www.poctconnect.nl/ui verwijzen.
+- Geen /ui-implementatie of wijzigingen aan login, live website, DNS of hosting.
+- Geen chatbot, interne handleidingen of losse pagina's zoals /bridge.
+- Op uitdrukkelijk verzoek verstuurt het contactformulier niets. De verzendknop
+  is uitgeschakeld en de melding is altijd zichtbaar, ook zonder JavaScript.
+- Bellen en mailen blijven mogelijk via tel:- en mailto:-links.
+- Noindex op het moderne prototype; verwijderen bij een latere bewuste lancering.
+
+## Verificatie
+
+`npm run check`, `npm run build` en `npm test`. De tests controleren originele
+ankerbestemmingen, vaste login-URL, bestaande assets, gescheiden legacy-CSS,
+beeldbeschrijvingen en het niet-versturende formulier.
+Browser-QA is hier niet beschikbaar. Visuele controle op desktop en mobiel,
+menu-interacties en schermlezercontrole moeten nog worden uitgevoerd voordat
+dit ontwerp als productierijp kan worden beschouwd.
+
+## Bestanden nodig?
+
+Voor deze vergelijking hoeft niets te worden aangeleverd. De bestaande beelden
+zijn hergebruikt. Voor een definitieve versie zijn eventueel een vectorlogo en
+nieuwe product-/praktijkfoto's in hogere kwaliteit bruikbaar, maar niet vereist
+om het prototype te beoordelen.

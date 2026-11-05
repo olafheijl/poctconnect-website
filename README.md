@@ -1,37 +1,43 @@
-# POCT Connect — Astro
+# POCT Connect — modern Astro-voorbeeld
 
-Eerste fase: reconstructie van de bestaande publieke homepage, met originele
-teksten, CSS en lokaal opgeslagen afbeeldingen. Geen publicatie of wijzigingen
-aan de bestaande website, DNS of https://www.poctconnect.nl/ui.
-
-## Ontwikkelen
-
-Node 22.12 of nieuwer:
+Branch `design/modern-homepage` bevat een nieuw ontwerp naast de oorspronkelijke
+reconstructie. Geen publicatie of wijzigingen aan de live website of DNS.
 
 ```sh
 npm ci
 npm run dev
-npm run build
-npm run preview
 ```
 
-In een omgeving zonder schrijfbare gebruikersconfiguratie:
-`ASTRO_TELEMETRY_DISABLED=1 npm run build`.
+Vergelijk bij dezelfde browserzoom:
+
+- `http://localhost:4321/` — modern ontwerp
+- `http://localhost:4321/vergelijk/origineel/` — bestaande reconstructie
+
+Login blijft naar `https://www.poctconnect.nl/ui` verwijzen. Het contactformulier
+verstuurt op verzoek niets. E-mail- en telefoonlinks werken wel.
+
+## Controles
+
+```sh
+npm run check
+npm run build
+npm test
+npm run format:check
+```
+
+In een sandbox zonder schrijfbare gebruikersconfiguratie: zet
+`ASTRO_TELEMETRY_DISABLED=1` voor Astro-commando's.
 
 ## Structuur
 
-- src/pages/index.astro: uitsluitend de homepage
-- src/layouts/BaseLayout.astro: document en globale stijlen
-- src/components: header, navigatie en footer
-- src/data: publieke homepage-inhoud en navigatie in JSON
-- src/styles: originele stijlen en responsive aanvullingen
-- public/img en public/media/images: originele publieke afbeeldingen
-- docs/inventarisatie.md: broninventarisatie, verificatie en open punten
+- `src/pages/index.astro`: compositie van de moderne homepage
+- `src/components/modern/`: afzonderlijke secties en gedeelde componenten
+- `src/layouts/ModernLayout.astro`: moderne documentstructuur
+- `src/styles/modern.css`: tokens, layout en responsive stijlen
+- `src/data/modern-home.json`: gestructureerde inhoud voor toekomstig CMS-beheer
+- `src/pages/vergelijk/origineel.astro`: originele homepage met eigen legacy-stijlen
+- `public/`: lokaal opgeslagen originele afbeeldingen
+- `tests/site.test.mjs`: controles op links, assets en functionele grenzen
 
-De JSON-inhoud is voorbereid voor toekomstig beheer met Pages CMS. Er is nog
-geen CMS gekoppeld. HTML per sectie bewaart voorlopig de bestaande bronopmaak.
-
-De build is gecontroleerd. Visuele vergelijking in de browser moet nog plaatsvinden.
-Het contactformulier is zichtbaar maar nog niet aangesloten en meldt dit expliciet.
-Source Sans Pro wordt voorlopig via Google Fonts geladen. Geen chatbot of interne
-handleidingen. Alleen de homepage is geïmplementeerd; overige pagina's volgen na beoordeling.
+Zie [ontwerp en beperkingen](docs/modern-ontwerp.md) en de oorspronkelijke
+[inventarisatie](docs/inventarisatie.md). Browsercontrole staat nog open.

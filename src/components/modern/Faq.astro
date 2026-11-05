@@ -1,0 +1,30 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section faq" id="veelgestelde-vragen">
+  <div class="container faq-layout">
+    <SectionHeading eyebrow={content.faq.eyebrow} title={content.faq.title}>
+      <p>Staat uw vraag er niet tussen?</p>
+      <a class="inline-link" href="#contact">
+        Neem contact op
+        <Icon name="arrow" />
+      </a>
+    </SectionHeading>
+    <div id="faq" class="faq-list">
+      {content.faq.items.map((item, index) => (
+        <details open={index === 0}>
+          <summary>
+            {item.question}
+            <Icon name="plus" />
+          </summary>
+          <div>
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
