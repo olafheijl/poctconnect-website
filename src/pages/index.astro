@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import sections from '../data/home.json';
 ---
 <BaseLayout title="home - poctConnect" description="Decentrale point of care instrumenten veilig elektronisch verbonden">
+  <div class="mdl-layout__container">
   <div class="mdl-layout mdl-layout--fixed-header">
     <Header />
     <Navigation />
@@ -13,6 +14,7 @@ import sections from '../data/home.json';
       {sections.map(({id, html}) => <section id={`section_${id}`} data-anchor={id}><Fragment set:html={html} /></section>)}
       <Footer />
     </main>
+  </div>
   </div>
   <script>
     const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
