@@ -3,7 +3,9 @@ import ModernLayout from '../layouts/ModernLayout.astro';
 import Header from '../components/modern/Header.astro';
 import Footer from '../components/modern/Footer.astro';
 import Hero from '../components/modern/Hero.astro';
-import News from '../components/modern/News.astro';
+import AudienceRoutes from '../components/modern/AudienceRoutes.astro';
+import Onboarding from '../components/modern/Onboarding.astro';
+import CustomerSupport from '../components/modern/CustomerSupport.astro';
 import Platform from '../components/modern/Platform.astro';
 import Chain from '../components/modern/Chain.astro';
 import Laboratories from '../components/modern/Laboratories.astro';
@@ -18,12 +20,14 @@ import content from '../data/modern-home.json';
   <Header />
   <main id="main">
     <Hero />
-    <News />
+    <AudienceRoutes />
     <Platform />
-    <Chain />
     <Laboratories />
+    <Onboarding />
+    <Chain />
     <Benefits />
     <Testimonial />
+    <CustomerSupport />
     <Faq />
     <Contact />
   </main>
