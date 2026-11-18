@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import content from '../../data/modern-home.json';
+const links = content.navigation.primary;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="poctConnect home">
+      <img src="/img/poctconnect-logo-final.png" width="260" height="60" alt="poctConnect" />
+    </a>
+    <nav class="desktop-nav" aria-label="Hoofdnavigatie">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <a class="button button-small button-outline" href="https://www.poctconnect.nl/ui">
+        Login <Icon name="arrow" />
+      </a>
+      <button
+        class="menu-toggle-modern"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Menu openen"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu container" aria-label="Mobiele navigatie" hidden>
+    {links.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+    {content.navigation.secondary.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-toggle-modern');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+  if (button && menu) {
+    function closeMenu() {
+      if (menu && button) {
+        menu.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Menu openen');
+      }
+    }
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      menu.hidden = !open;
+    });
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        closeMenu();
+        button.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (event.target instanceof Node && !button.closest('header')?.contains(event.target))
+        closeMenu();
+    });
+    matchMedia('(min-width: 960px)').addEventListener('change', (event) => {
+      if (event.matches) closeMenu();
+    });
+  }
+</script>

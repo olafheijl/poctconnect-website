@@ -1,0 +1,35 @@
+---
+import ModernLayout from '../layouts/ModernLayout.astro';
+import Header from '../components/modern/Header.astro';
+import Footer from '../components/modern/Footer.astro';
+import Hero from '../components/modern/Hero.astro';
+import AudienceRoutes from '../components/modern/AudienceRoutes.astro';
+import Onboarding from '../components/modern/Onboarding.astro';
+import CustomerSupport from '../components/modern/CustomerSupport.astro';
+import Platform from '../components/modern/Platform.astro';
+import Chain from '../components/modern/Chain.astro';
+import Laboratories from '../components/modern/Laboratories.astro';
+import Benefits from '../components/modern/Benefits.astro';
+import Testimonial from '../components/modern/Testimonial.astro';
+import Faq from '../components/modern/Faq.astro';
+import Contact from '../components/modern/Contact.astro';
+import content from '../data/modern-home.json';
+---
+
+<ModernLayout title="poctConnect — Veilig verbonden" description={content.hero.title}>
+  <Header />
+  <main id="main">
+    <Hero />
+    <AudienceRoutes />
+    <Platform />
+    <Laboratories />
+    <Onboarding />
+    <Chain />
+    <Benefits />
+    <Testimonial />
+    <CustomerSupport />
+    <Faq />
+    <Contact />
+  </main>
+  <Footer />
+</ModernLayout>

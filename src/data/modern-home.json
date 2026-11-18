@@ -1,0 +1,292 @@
+{
+  "hero": {
+    "eyebrow": "Connectiviteit voor decentrale diagnostiek",
+    "title": "Decentrale point of care instrumenten veilig elektronisch verbonden",
+    "intro": "Verbind POCT-instrumenten op externe locaties met uw middleware en LIS. Ontdek wat poctConnect voor uw laboratorium kan betekenen.",
+    "action": "Plan een demo",
+    "secondary": "Ontdek poctConnect",
+    "titleLead": "Decentrale POCT.",
+    "titleAccent": "Verbonden met uw laboratorium.",
+    "stats": [
+      {
+        "value": 650000,
+        "qualifier": "Meer dan",
+        "label": "Uitslagen verstuurd",
+        "suffix": "+"
+      },
+      {
+        "value": 10000,
+        "qualifier": "Gemiddeld",
+        "label": "Uitslagen per maand",
+        "suffix": "+"
+      },
+      {
+        "value": 550,
+        "qualifier": "Meer dan",
+        "label": "Aangesloten locaties",
+        "suffix": "+"
+      },
+      {
+        "value": 3300,
+        "qualifier": "In totaal",
+        "label": "Gebruikersaccounts",
+        "suffix": "+"
+      }
+    ],
+    "statsAsOf": {
+      "date": "2026-11",
+      "label": "november 2026"
+    }
+  },
+  "news": {
+    "title": "Actueel",
+    "paragraphs": [
+      "Als laboratorium eenvoudig en veilig POCT uitslagen ontvangen en de resultaten automatisch naar uw huisartsen sturen? Dat kan met het connectiviteitsplatform van poctConnect. Met ons systeem voldoet u aan de POCT- richtlijn voor huisartsenzorg. Neem contact met ons op voor een demo! Bel: 085 065 37 42",
+      "Bestaande klant en vragen of ondersteuning nodig? Neem contact op met de servicedesk: 085 130 16 39"
+    ]
+  },
+  "intro": {
+    "eyebrow": "01 / Het platform",
+    "title": "Alle verbindingen. Eén overzicht.",
+    "paragraphs": [
+      "poctConnect biedt een veilig en open connectiviteitsplatform voor uw decentraal geplaatste POCT-instrumenten, onafhankelijk van de leverancier van uw instrumenten of middleware. poctConnect verbindt uw decentrale POCT-instrumenten direct (bi-directioneel) met uw POCT-middleware en LIS.",
+      "Met poctConnect kunt u als laboratorium uw decentrale operators (huisartsassistenten) en patiënten identificeren en u bewaakt de kwaliteit van de uitslagen en instrumenten. poctConnect werkt met alle gangbare POCT-instrumenten en –middleware.",
+      "U maakt met poctConnect decentrale diagnostiek beheersbaar en voorkomt handmatige verwerking van uitslagen."
+    ]
+  },
+  "chain": {
+    "eyebrow": "03 / De verbinding",
+    "title": "poctConnect keten",
+    "description": "Van de huisartsenpraktijk naar het laboratorium en terug."
+  },
+  "laboratories": {
+    "eyebrow": "02 / Voor laboratoria",
+    "title": "Een volgende stap voor uw laboratorium.",
+    "paragraphs": [
+      "U plaatst POCT-instrumenten steeds vaker buiten het laboratorium. Dan wilt u dat uitslagen goed terechtkomen en dat u zicht houdt op instrumenten, operators en de kwaliteit van de metingen.",
+      "poctConnect verbindt decentrale POCT-instrumenten met uw POCT-middleware en LIS. Zo maakt u decentrale diagnostiek beheersbaar en beperkt u handmatige verwerking van uitslagen."
+    ],
+    "fitTitle": "Herkenbaar voor uw laboratorium?",
+    "fitCases": [
+      "U wilt POCT-instrumenten bij huisartsen of andere decentrale locaties aansluiten.",
+      "U wilt uitslagen elektronisch ontvangen en handmatige verwerking beperken.",
+      "U wilt operators en patiënten identificeren en de kwaliteit van uitslagen bewaken."
+    ],
+    "compatibility": "Welke koppelingen mogelijk zijn, bespreken we aan de hand van uw instrumenten, middleware en bestaande omgeving."
+  },
+  "benefits": {
+    "eyebrow": "04 / Waarom poctConnect",
+    "title": "Verbinding die verder gaat.",
+    "items": [
+      {
+        "title": "Testuitslagen digitaal ontvangen",
+        "icon": "results"
+      },
+      {
+        "title": "Operator- en patiëntidentificatie",
+        "icon": "identity"
+      },
+      {
+        "title": "Werken conform de POCT-richtlijnen",
+        "icon": "shield"
+      },
+      {
+        "title": "Gebruikersvriendelijke interface",
+        "icon": "interface"
+      },
+      {
+        "title": "POCT-instrument onafhankelijk",
+        "icon": "instrument"
+      },
+      {
+        "title": "Gekoppeld met labsystemen",
+        "icon": "network"
+      }
+    ]
+  },
+  "testimonial": {
+    "eyebrow": "05 / Uit de praktijk",
+    "title": "Wat anderen zeggen over poctConnect",
+    "paragraphs": [
+      "\"Het Praktijklab staat voor point of care testing in de huisartsenpraktijk. Essentieel hierbij is een veilige en stabiele koppeling tussen de point of care apparatuur bij onze huisartsen, ons laboratorium en het informatiesysteem van de huisarts.",
+      "Hierdoor komen uitslagen ook direct op ons lab binnen, wat ons in staat stelt om de kwaliteit van de POCT-procedures en -gebruikers op afstand te monitoren. En de huisarts heeft na het uitvoeren van de test direct de uitslag in het dossier van de patiënt staan. poctConnect helpt ons hier perfect mee.\""
+    ],
+    "author": "Annelie Verweij",
+    "role": "point of care coördinator Saltro"
+  },
+  "logos": [
+    {
+      "src": "/media/images/logo-unilabs.svg",
+      "alt": "Unilabs"
+    },
+    {
+      "src": "/media/images/logo-meander.jpg",
+      "alt": "Meander Medisch Centrum"
+    },
+    {
+      "src": "/media/images/logo-maasziekenhuis.png",
+      "alt": "Maasziekenhuis Pantein"
+    },
+    {
+      "src": "/media/images/logo-saltro.png",
+      "alt": "Saltro"
+    },
+    {
+      "src": "/media/images/atal_medial_Logo.webp",
+      "alt": "Atalmedial"
+    }
+  ],
+  "faq": {
+    "eyebrow": "06 / Goed om te weten",
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Hoe ontdek ik of poctConnect bij ons laboratorium past?",
+        "answer": "Neem contact op voor een kennismaking of demo. We bespreken uw instrumenten, middleware, locaties en wensen. Op basis daarvan verkennen we de mogelijkheden voor uw laboratorium."
+      },
+      {
+        "question": "Wat is handig om voorafgaand aan een kennismaking te verzamelen?",
+        "answer": "Een overzicht van uw POCT-instrumenten, de gebruikte middleware, het aantal locaties en uw belangrijkste vragen of wensen is een goed begin. Specifieke technische informatie bespreken we persoonlijk."
+      },
+      {
+        "question": "Hoe weet ik of mijn point of care instrumenten werken met poctConnect?",
+        "answer": "Als uw point of care instrumenten een netwerkaansluiting hebben en kunnen communiceren met Poct-middleware kunt u gebruik maken van poctConnect."
+      },
+      {
+        "question": "Wat heeft de decentrale locatie nodig om te kunnen werken met poctConnect?",
+        "answer": "Op de decentrale locatie waar het point of care instrument zich bevindt is een vrije netwerkpoort met internet toegang nodig, of een stabiele draadloze internetverbinding. poctConnect communiceert via het internet met uw point of care middleware en labsystemen."
+      },
+      {
+        "question": "Hoe veilig is poctConnect?",
+        "answer": "Onze poctConnect oplossing bouwt een beveiligde verbinding op tussen uw decentrale point of care instrument en het laboratorium. Daarnaast draait poctConnect in een ISO27001 gecertificeerd hosting center. Tevens is de oplossing 2-factor beveiligd."
+      },
+      {
+        "question": "Ik ben al klant. Waar kan ik terecht met vragen?",
+        "answer": "Voor vragen over uw bestaande aansluiting en ondersteuning bereikt u de servicedesk via servicedesk@nextdrive.nl of 085 130 16 39. Via de knop Login gaat u naar uw bestaande poctConnect-omgeving."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "07 / Contact",
+    "title": "Laten we de verbinding maken.",
+    "intro": "Heeft u een algemene vraag, wilt u een demo aanvragen of heeft u ondersteuning nodig? Kies hieronder het juiste contactpunt.",
+    "email": "info@nextdrive.nl",
+    "phone": "085 065 37 42",
+    "phoneHref": "+31850653742",
+    "supportPhone": "085 130 16 39",
+    "supportPhoneHref": "+31851301639",
+    "supportEmail": "servicedesk@nextdrive.nl",
+    "address": ["GREENIB Business Park", "Oosteinde 34", "2361 HE Warmond"],
+    "registration": "57151644",
+    "general": {
+      "title": "Algemene vragen & demo’s",
+      "audience": "Voor nieuwe laboratoria en algemene vragen",
+      "description": "Voor algemene vragen over poctConnect en het aanvragen van een demo kunt u contact opnemen met ons team."
+    },
+    "support": {
+      "title": "Servicedesk",
+      "audience": "Voor bestaande klanten",
+      "description": "Gebruikt u poctConnect al en heeft u vragen of ondersteuning nodig? Neem dan contact op met onze servicedesk."
+    }
+  },
+  "navigation": {
+    "primary": [
+      {
+        "href": "#poctconnect",
+        "label": "Het platform"
+      },
+      {
+        "href": "#laboratoria",
+        "label": "Voor laboratoria"
+      },
+      {
+        "href": "#ondersteuning",
+        "label": "Ondersteuning"
+      },
+      {
+        "href": "#contact",
+        "label": "Contact"
+      }
+    ],
+    "secondary": [
+      {
+        "href": "#poctconnect-keten",
+        "label": "De verbinding"
+      },
+      {
+        "href": "#kennismaking",
+        "label": "Kennismaken"
+      },
+      {
+        "href": "#waarom",
+        "label": "Voordelen"
+      },
+      {
+        "href": "#wat-anderen-zeggen",
+        "label": "Ervaringen"
+      },
+      {
+        "href": "#veelgestelde-vragen",
+        "label": "Veelgestelde vragen"
+      }
+    ]
+  },
+  "audiences": {
+    "title": "Waar kunnen we u mee helpen?",
+    "items": [
+      {
+        "eyebrow": "Voor nieuwe laboratoria",
+        "title": "Past poctConnect bij uw organisatie?",
+        "description": "Lees wat het platform doet en welke onderwerpen we samen bespreken om uw mogelijkheden te verkennen.",
+        "label": "Ontdek de mogelijkheden",
+        "href": "#laboratoria",
+        "icon": "network"
+      },
+      {
+        "eyebrow": "Voor bestaande klanten",
+        "title": "Snel naar de juiste ondersteuning.",
+        "description": "Ga direct naar uw vertrouwde inlogomgeving of vind de contactgegevens van de servicedesk.",
+        "label": "Naar klantondersteuning",
+        "href": "#ondersteuning",
+        "icon": "interface"
+      }
+    ]
+  },
+  "onboarding": {
+    "eyebrow": "Kennismaken met poctConnect",
+    "title": "Samen verkennen wat bij uw laboratorium past.",
+    "intro": "Een kennismaking of demo helpt u te ontdekken of poctConnect past bij uw laboratorium. We bespreken de hoofdlijnen en beantwoorden uw vragen.",
+    "steps": [
+      {
+        "title": "Uw huidige omgeving",
+        "description": "Welke instrumenten, middleware en locaties gebruikt u? En waar loopt u in de dagelijkse praktijk tegenaan?"
+      },
+      {
+        "title": "Uw wensen en mogelijkheden",
+        "description": "Wat wilt u bereiken met de aansluiting van decentrale POCT? Samen verkennen we welke mogelijkheden bij uw situatie passen."
+      },
+      {
+        "title": "Passende vervolgstappen",
+        "description": "We bespreken welke informatie nodig is om verder te kijken naar aansluiting, begeleiding en een passend voorstel."
+      }
+    ],
+    "preparationTitle": "Handig om vooraf te weten",
+    "preparation": [
+      "Welke POCT-instrumenten en middleware u gebruikt.",
+      "Hoeveel locaties u wilt aansluiten.",
+      "Welke vragen of wensen u wilt bespreken."
+    ],
+    "action": "Bespreek uw situatie",
+    "note": "Een specifieke koppeling, planning en kosten bespreken we op basis van uw situatie."
+  },
+  "support": {
+    "eyebrow": "Voor bestaande klanten",
+    "title": "U werkt al met poctConnect. Wij helpen u verder.",
+    "intro": "Heeft u vragen over uw bestaande aansluiting of heeft u ondersteuning nodig? Neem contact op met de servicedesk. Wilt u direct aan het werk? Gebruik dan de vertrouwde inlogomgeving.",
+    "loginLabel": "Inloggen op poctConnect",
+    "checklistTitle": "Stel uw vraag aan de servicedesk",
+    "checklist": "Houd de naam van uw organisatie en een korte omschrijving van uw vraag bij de hand.",
+    "generalLabel": "Algemene vraag of een demo aanvragen?",
+    "generalLink": "Neem contact op met ons team"
+  }
+}

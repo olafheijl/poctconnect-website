@@ -1,0 +1,59 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+
+const { contact } = content;
+const channels = [
+  {
+    id: 'algemeen',
+    ...contact.general,
+    email: contact.email,
+    phone: contact.phone,
+    phoneHref: contact.phoneHref,
+  },
+  {
+    id: 'servicedesk',
+    ...contact.support,
+    email: contact.supportEmail,
+    phone: contact.supportPhone,
+    phoneHref: contact.supportPhoneHref,
+  },
+];
+---
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <SectionHeading eyebrow={contact.eyebrow} title={contact.title}>
+      <p>{contact.intro}</p>
+    </SectionHeading>
+    <div class="contact-channels">
+      {channels.map((channel) => (
+        <article
+          class:list={['contact-channel', { 'contact-channel-support': channel.id === 'servicedesk' }]}
+          aria-labelledby={`contact-${channel.id}-title`}
+        >
+          <p class="eyebrow">{channel.audience}</p>
+          <h3 id={`contact-${channel.id}-title`}>{channel.title}</h3>
+          <p class="contact-channel-description">{channel.description}</p>
+          <a class="contact-email" href={`mailto:${channel.email}`}>
+            {channel.email}
+            <Icon name="arrow" />
+          </a>
+          <a class="contact-phone" href={`tel:${channel.phoneHref}`}>{channel.phone}</a>
+        </article>
+      ))}
+    </div>
+    <div class="contact-office">
+      <div>
+        <h3>Kantoor</h3>
+        <address>
+          {contact.address.map((line) => (
+            <span>{line}</span>
+          ))}
+        </address>
+      </div>
+      <p class="registration">Handelsregister {contact.registration}</p>
+    </div>
+  </div>
+</section>

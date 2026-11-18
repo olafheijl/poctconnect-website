@@ -1,0 +1,22 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="section benefits" id="waarom">
+  <div class="container">
+    <SectionHeading eyebrow={content.benefits.eyebrow} title={content.benefits.title} />
+    <div class="benefit-grid">
+      {content.benefits.items.map((item, index) => (
+        <article class="benefit">
+          <div>
+            <Icon name={item.icon} />
+            <span>0{index + 1}</span>
+          </div>
+          <h3>{item.title}</h3>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

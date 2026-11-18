@@ -1,0 +1,38 @@
+---
+import content from '../../data/modern-home.json';
+import LabLogoCarousel from './LabLogoCarousel.astro';
+---
+
+<section class="section testimonial" id="wat-anderen-zeggen">
+  <div class="container">
+    <p class="eyebrow">{content.testimonial.eyebrow}</p>
+    <h2 class="sr-only">{content.testimonial.title}</h2>
+    <div class="quote-layout">
+      <span class="quote-mark" aria-hidden="true">
+        “
+      </span>
+      <div>
+        <blockquote>
+          {content.testimonial.paragraphs.map((p) => (
+            <p>{p.replace(/^"|"$/g, '')}</p>
+          ))}
+        </blockquote>
+        <div class="quote-author">
+          <span>
+            <strong>{content.testimonial.author}</strong>
+            <br />
+            {content.testimonial.role}
+          </span>
+          <img
+            src="/media/images/logo-saltro.png"
+            alt="Saltro"
+            width="185"
+            height="101"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+    <LabLogoCarousel />
+  </div>
+</section>

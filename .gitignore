@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+work/
+
+# Local Visual Studio workspace and locked search indexes
+.vs/

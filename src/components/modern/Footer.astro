@@ -1,0 +1,24 @@
+---
+import content from '../../data/modern-home.json';
+const navigation = [...content.navigation.primary, ...content.navigation.secondary];
+---
+
+<footer class="site-footer">
+  <div class="container footer-top">
+    <a class="footer-wordmark" href="#home" aria-label="poctConnect home">
+      poct<strong>Connect</strong>
+      <span>Veilig verbonden.</span>
+    </a>
+    <nav aria-label="Footernavigatie">
+      {navigation
+        .filter((link) => link.label !== 'Login')
+        .map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {new Date().getFullYear()} poctConnect</span>
+    <a href="https://www.poctconnect.nl/ui">Login op poctConnect</a>
+  </div>
+</footer>
