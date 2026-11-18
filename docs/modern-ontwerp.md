@@ -23,13 +23,25 @@ Donkergroen en mint, lichte achtergrond, grotere koppen, rustigere tekstkolommen
 nieuw ontworpen SVG-iconen en dezelfde productfoto's en bestaande klantlogo's.
 Een schematische verbinding vat de keten samen; het oorspronkelijke volledige
 ketenschema blijft uitklapbaar beschikbaar. Alle oorspronkelijke navigatieankers
-blijven bestaan. De FAQ gebruikt native HTML details/summary.
+blijven bestaan. FAQ en ketenschema gebruiken dezelfde AnimatedDetails-component
+op basis van native HTML details/summary, met een rustige open- en sluitanimatie.
+Zonder JavaScript blijven de uitklappers bedienbaar; bij minder beweging vervalt de animatie.
 
 De oorspronkelijke inhoudelijke uitleg, vragen, antwoorden en Saltro-referentie
 zijn behouden. Korte nieuwe koppen en introductieteksten brengen hiërarchie aan;
 er zijn geen nieuwe klanten, statistieken of productfunctionaliteiten verzonnen.
 De typefout in het oorspronkelijke servicedesk-mailto is gecorrigeerd naar het
 zichtbare adres servicedesk@nextdrive.nl.
+
+## Cijfers in de introductie
+
+De gebruiker heeft de volgende cijfers aangeleverd: meer dan 650.000 verstuurde
+uitslagen, gemiddeld 10.000 uitslagen per maand en meer dan 550 aangesloten praktijken.
+Ze staan in hero.stats in src/data/modern-home.json en worden handmatig bijgewerkt;
+het zijn geen realtime metingen. Elke teller telt eenmaal op wanneer hij in beeld komt.
+Zonder JavaScript, zonder IntersectionObserver of bij minder beweging blijft de eindwaarde
+zichtbaar. Schermlezers krijgen direct de eindwaarde, zonder herhaalde aankondigingen.
+Op desktop staan de cijfers naast elkaar; op telefoon onder elkaar.
 
 ## Techniek
 
