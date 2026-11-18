@@ -682,9 +682,13 @@ blockquote p + p {
   font-weight: 600;
 }
 .quote-author img {
-  max-width: 110px;
-  max-height: 70px;
+  max-width: 130px;
+  max-height: 90px;
+  padding: 10px;
   object-fit: contain;
+  background: white;
+  border: 1px solid #c8d5c5;
+  border-radius: var(--radius);
 }
 .customer-logos {
   display: grid;
@@ -695,9 +699,11 @@ blockquote p + p {
   margin-top: 70px;
 }
 .customer-logos > div {
-  padding: 16px;
+  min-height: 112px;
+  padding: 22px 20px;
   background: white;
-  border-radius: 4px;
+  border: 1px solid #c8d5c5;
+  border-radius: var(--radius);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -733,6 +739,13 @@ blockquote p + p {
 .faq-list summary svg {
   flex-shrink: 0;
   margin-top: 3px;
+  transition: transform 320ms ease;
+}
+.faq-list details[data-expanded='true'] > summary svg {
+  transform: rotate(45deg);
+}
+.faq-list details[data-expanded='false'] > summary svg {
+  transform: rotate(0);
 }
 .faq-list details > div {
   padding: 0 45px 27px 0;
@@ -910,7 +923,9 @@ blockquote p + p {
   .support-link {
     padding-left: 22px;
   }
-  .faq-layout,
+  .faq-layout {
+    gap: 50px;
+  }
 }
 @media (max-width: 959px) {
   .desktop-nav {
@@ -1065,7 +1080,10 @@ blockquote p + p {
     margin-bottom: 12px;
   }
   .split-grid,
-  .faq-layout,
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
   .contact-channels {
     grid-template-columns: 1fr;
   }
@@ -1139,6 +1157,9 @@ blockquote p + p {
     grid-template-columns: repeat(3, 1fr);
     padding-top: 30px;
     margin-top: 45px;
+  }
+  .customer-logos > div {
+    min-height: 88px;
   }
   .customer-logos img {
     height: 45px;
