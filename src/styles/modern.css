@@ -465,6 +465,12 @@ h3 {
   margin-left: 2px;
   font-size: 0.6em;
 }
+.hero-stats-date {
+  margin-top: 14px;
+  color: #cad9d4;
+  font-size: 11px;
+  line-height: 1.5;
+}
 .hero .hero-footnote {
   margin-top: 22px;
   padding-top: 0;
