@@ -1,0 +1,423 @@
+/*************/
+/** GENERAL **/
+/*************/
+
+body {
+    font: 300 20px/31px 'Source Sans Pro', sans-serif;
+    color: #000;
+}
+
+a {
+    color: #4DB2AC;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+h1 {
+    font: 300 44px/53px 'Source Sans Pro', sans-serif;
+    margin: 0 0 24px;
+}
+
+h2 {
+    font: 300 31px/41px 'Source Sans Pro', sans-serif;
+    margin: 0;
+}
+
+hr {
+    height: 1px;
+    background: #fff;
+    border: 0;
+    clear: both;
+}
+
+img {
+    max-width: 100%;
+    height: auto !important;
+}
+
+ol,
+ul {
+    font-weight: 300;
+}
+
+p {
+    font: 300 20px/31px 'Source Sans Pro', sans-serif;
+}
+
+.submit {
+    margin-top: 8px;
+}
+
+.submit input {
+    background: #000 !important;
+}
+
+.errors {
+    list-style: none;
+    color: #f00;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.text input,
+.textarea textarea {
+    width: 88%;
+    margin-bottom: 8px;
+    padding: 3px 2%;
+    border: 0;
+    font: 300 16px/20px 'Source Sans Pro', sans-serif;
+}
+
+.textarea textarea {
+    height: 170px;
+}
+
+table {
+    border-spacing: 0;
+}
+
+th {
+    text-align: left;
+    padding-right: 15px;
+    font-weight: 400;
+}
+
+/**************/
+/** MATERIAL **/
+/**************/
+
+.mdl-cell {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.mdl-grid {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.mdl-grid,
+.mdl-layout__header-row {
+    width: calc(100% - 16px);
+    max-width: 1140px;
+}
+
+
+
+.handleiding .mdl-layout__content {
+    width: calc(100% - 16px);
+    max-width: 1140px;
+    margin: auto;
+}
+.handleiding a {
+    color: #4DB2AC;
+}
+.handleiding p.a {
+    margin: 0;
+}
+.handleiding p.kop {
+    margin-top: 16px;
+}
+
+
+
+.mdl-layout__header .mdl-layout__drawer-button {
+    display: block;
+    position: relative;
+}
+
+.mdl-layout__header .mdl-layout__drawer-button i {
+    margin-top: 4px;
+    font-size: 48px;
+    color: #000;
+}
+
+.mdl-layout__header-row {
+    margin: 24px auto;
+    padding: 0;
+}
+
+.mdl-layout__header-row .mdl-layout-spacer a {
+    float: right;
+    margin-right: 200px;
+}
+
+.mdl-layout__header-row .mdl-button--accent.mdl-button--accent.mdl-button--raised {
+    background-color: #000;
+}
+
+.mdl-layout__drawer.is-visible {
+    width: 100%;
+    background: #2F6763;
+}
+
+.mdl-layout__drawer .mdl-navigation .mdl-navigation__link {
+    background: transparent !important;
+    color: #4DB2AC;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.mdl-layout__drawer .mdl-navigation .mdl-navigation__link:hover {
+    color: #fff;
+}
+
+#navigation_close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}
+
+#navigation_close i {
+    font-size: 48px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.mdl-layout-title {
+    width: 260px;
+    height: 60px;
+    max-width: 80%;
+    margin-left: 8px;
+    background: url(../img/poctconnect-logo-final.png) 0% 50% no-repeat;
+    background-size: 100%;
+    text-indent: -1337em;
+    overflow: hidden;
+}
+
+.mdl-mini-footer {
+    display: block;
+    padding: 16px;
+    background: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.mdl-ripple {
+    background-color: #aaa;
+}
+
+.mdl-tabs.is-upgraded .mdl-tabs__tab.is-active {
+    color: #000;
+}
+
+.mdl-tabs.is-upgraded .mdl-tabs__tab.is-active::after {
+    display: none;
+}
+
+.mdl-tabs__tab .mdl-tabs__ripple-container .mdl-ripple {
+    background: #aaa;
+}
+
+/************/
+/** CUSTOM **/
+/************/
+
+#section_banner {
+    background: url(../img/banner.jpg) 50% 25% no-repeat;
+    background-size: cover;
+    overflow: hidden;
+}
+
+#section_banner .mdl-grid {
+    min-height: 640px;
+}
+
+#section_banner .mdl-cell--8-col {
+    position: relative;
+}
+
+#section_banner .mdl-cell--8-col h1 {
+    position: absolute;
+    bottom: 16px;
+    width: 95%;
+}
+
+#section_banner .mdl-cell--4-col {
+    background: #4DB2AC;
+    color: #fff;
+    opacity: .8;
+    padding: 20px;
+}
+
+#section_banner .icon-connect,
+#section_banner .icon-lock {
+    position: absolute;
+    background: none !important;
+    height: auto !important;
+    opacity: .5;
+}
+
+#section_banner .icon-connect {
+    top: -110px;
+    left: -80px;
+    width: 500px !important;
+}
+
+#section_banner .icon-lock {
+    top: 220px;
+    left: -300px;
+    width: 460px !important;
+}
+
+#section_poctconnect .mdl-cell--8-col {
+    margin: 48px auto;
+}
+
+#section_poctconnect ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#section_poctconnect li {
+    height: 240px;
+    text-align: center;
+    overflow: hidden;
+}
+
+#section_poctconnect img {
+    width: auto !important;
+    min-width: 100%;
+    height: auto !important;
+    min-height: 240px;
+}
+
+#section_poctconnect-keten {
+    background: #4DB2AC;
+}
+
+#section_poctconnect-keten h1 {
+    color: #fff;
+    margin: 40px 0;
+}
+
+#section_laboratoria .mdl-cell {
+    margin: 48px auto;
+}
+
+#section_laboratoria ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#section_laboratoria li {
+    height: 400px;
+    text-align: center;
+    overflow: hidden;
+}
+
+#section_laboratoria img {
+    width: 200% !important;
+    max-width: none;
+    height: auto !important;
+    margin-left: -50%;
+}
+
+#section_waarom {
+    background: #2F6763;
+}
+
+#section_waarom .mdl-cell {
+    margin: 32px auto;
+    text-align: center;
+}
+
+#section_waarom img {
+    width: auto !important;
+    height: 100px !important;
+}
+
+#section_waarom p {
+    width: 50%;
+    margin: 16px auto;
+    color: #4DB2AC;
+}
+
+#section_wat-anderen-zeggen .mdl-grid {
+    margin: 48px auto;
+}
+
+#section_wat-anderen-zeggen ul {
+    margin: 84px 0 0;
+    list-style: none;
+}
+
+#section_wat-anderen-zeggen li {
+    border: 1px solid #7F7F7F;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 24px;
+}
+
+#section_wat-anderen-zeggen .mdl-cell--4-col img {
+    width: 80% !important;
+    height: auto !important;
+    margin: 32px 10%;
+}
+
+#section_faq,
+#section_veelgestelde-vragen {
+    background: #4DB2AC;
+    color: #fff;
+}
+
+#section_veelgestelde-vragen h1 {
+    margin-top: 48px;
+}
+
+#section_veelgestelde-vragen h2 {
+    float: left;
+    font-size: 72px;
+    font-weight: 700;
+    margin: 48px 32px 0 0;
+}
+
+#section_veelgestelde-vragen hr {
+    margin: 48px 0;
+}
+
+#section_faq p {
+    width: 92%;
+}
+
+#section_faq {
+    padding-bottom: 32px;
+}
+
+#section_contact {
+    padding: 48px 0;
+    background: #F7F7F7;
+}
+
+.ripple {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer
+}
+
+.ie-noobs {
+    position: absolute;
+    display: block !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    line-height: 25px;
+    background: #ffb;
+    border-bottom: 1px solid #fc2;
+    z-index: 1337;
+}
+
+/************/
+/** MOBILE **/
+/************/
+
+/*
+- TODO
+- svg gebruiken
+- .is-small-screen
+- mobile check
+*/
