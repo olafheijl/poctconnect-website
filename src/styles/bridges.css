@@ -1,0 +1,161 @@
+.bridge-hero {
+  padding-block: clamp(36px, 7vw, 86px);
+}
+
+.bridge-hero p {
+  color: var(--mint);
+  margin-top: 14px;
+}
+
+.bridge-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--mint);
+}
+
+.bridge-back:focus-visible {
+  outline-color: var(--mint);
+}
+
+.bridge-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  padding: 0;
+  margin: 28px 0 44px;
+  list-style: none;
+}
+
+.bridge-card,
+.bridge-panel,
+.bridge-guide-sidebar > img {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.bridge-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.bridge-card:hover {
+  border-color: var(--teal);
+}
+
+.bridge-card img,
+.bridge-guide-sidebar > img {
+  width: 100%;
+}
+
+.bridge-card-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 24px);
+  border-top: 1px solid var(--line);
+}
+
+.bridge-card-body svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.bridge-card-body p,
+.bridge-panel p {
+  color: var(--muted);
+}
+
+.bridge-panel {
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.bridge-panel h2 {
+  font-size: clamp(21px, 3vw, 28px);
+  letter-spacing: -0.025em;
+}
+
+.bridge-panel p {
+  max-width: 72ch;
+  margin-top: 10px;
+}
+
+.bridge-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 78px);
+}
+
+.bridge-guide-sidebar {
+  display: grid;
+  gap: 18px;
+}
+
+.bridge-guide-sidebar ul {
+  padding-left: 20px;
+  margin: 12px 0 0;
+}
+
+.bridge-guide-content {
+  max-width: 76ch;
+}
+
+.bridge-guide-content > * + * {
+  margin-top: 14px;
+}
+
+.bridge-guide-content h2:not(:first-child) {
+  margin-top: 42px;
+}
+
+.bridge-guide-content h3 {
+  margin-top: 28px;
+}
+
+.bridge-guide-content li + li {
+  margin-top: 8px;
+}
+
+.bridge-guide-content img {
+  width: auto;
+  max-height: 440px;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
+.bridge-guide-content a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 699px) {
+  .bridge-guide,
+  .bridge-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bridge-card {
+    display: grid;
+    grid-template-columns: minmax(90px, 32%) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .bridge-card img {
+    align-self: center;
+  }
+
+  .bridge-card-body {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .bridge-guide-sidebar > img {
+    max-width: 240px;
+  }
+}

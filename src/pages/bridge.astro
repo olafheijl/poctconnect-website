@@ -1,0 +1,43 @@
+---
+import BridgeLayout from '../layouts/BridgeLayout.astro';
+import Icon from '../components/modern/Icon.astro';
+import { bridges } from '../data/bridges';
+---
+
+<BridgeLayout
+  title="poctConnect-bridges"
+  description="Kies je bridge voor hulp bij het aansluiten en gebruiken ervan."
+>
+  <section class="section container bridge-overview" aria-labelledby="model-title">
+    <h2 id="model-title">Welke bridge heb je?</h2>
+    <ul class="bridge-cards">
+      {bridges.map((bridge) => (
+        <li>
+          <a class="bridge-card" href={`/${bridge.slug}`}>
+            <img
+              src={`/media/bridges/${bridge.slug}.webp`}
+              alt={`${bridge.name} bridge`}
+              width="960"
+              height="960"
+            />
+            <div class="bridge-card-body">
+              <div>
+                <h3>{bridge.name}</h3>
+                <p>{bridge.appearance}</p>
+              </div>
+              <Icon name="arrow" />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <aside class="bridge-panel" aria-labelledby="find-title">
+      <h2 id="find-title">Kun je de bridge niet vinden?</h2>
+      <p>
+        Volg de netwerkkabel vanaf de achterkant van je POC-analyzer. De bridge kan naast de
+        analyzer, onder het bureau of achter een kast liggen. Komt de kabel uit bij een
+        netwerkaansluiting in de muur? Kijk dan in de patchkast.
+      </p>
+    </aside>
+  </section>
+</BridgeLayout>

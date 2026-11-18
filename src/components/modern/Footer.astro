@@ -1,11 +1,17 @@
 ---
 import content from '../../data/modern-home.json';
 const navigation = [...content.navigation.primary, ...content.navigation.secondary];
+
+interface Props {
+  homePage?: boolean;
+}
+const { homePage = true } = Astro.props;
+const homeLink = (href: string) => (homePage || !href.startsWith('#') ? href : `/${href}`);
 ---
 
 <footer class="site-footer">
   <div class="container footer-top">
-    <a class="footer-wordmark" href="#home" aria-label="poctConnect home">
+    <a class="footer-wordmark" href={homeLink('#home')} aria-label="poctConnect home">
       poct<strong>Connect</strong>
       <span>Veilig verbonden.</span>
     </a>
@@ -13,7 +19,7 @@ const navigation = [...content.navigation.primary, ...content.navigation.seconda
       {navigation
         .filter((link) => link.label !== 'Login')
         .map((link) => (
-          <a href={link.href}>{link.label}</a>
+          <a href={homeLink(link.href)}>{link.label}</a>
         ))}
     </nav>
   </div>

@@ -2,16 +2,22 @@
 import Icon from './Icon.astro';
 import content from '../../data/modern-home.json';
 const links = content.navigation.primary;
+
+interface Props {
+  homePage?: boolean;
+}
+const { homePage = true } = Astro.props;
+const homeLink = (href: string) => (homePage || !href.startsWith('#') ? href : `/${href}`);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#home" aria-label="poctConnect home">
+    <a class="brand" href={homeLink('#home')} aria-label="poctConnect home">
       <img src="/img/poctconnect-logo-final.png" width="260" height="60" alt="poctConnect" />
     </a>
     <nav class="desktop-nav" aria-label="Hoofdnavigatie">
       {links.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={homeLink(link.href)}>{link.label}</a>
       ))}
     </nav>
     <div class="header-actions">
@@ -31,10 +37,10 @@ const links = content.navigation.primary;
   </div>
   <nav id="mobile-menu" class="mobile-menu container" aria-label="Mobiele navigatie" hidden>
     {links.map((link) => (
-      <a href={link.href}>{link.label}</a>
+      <a href={homeLink(link.href)}>{link.label}</a>
     ))}
     {content.navigation.secondary.map((link) => (
-      <a href={link.href}>{link.label}</a>
+      <a href={homeLink(link.href)}>{link.label}</a>
     ))}
   </nav>
 </header>
