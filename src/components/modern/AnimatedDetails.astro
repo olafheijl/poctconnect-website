@@ -14,7 +14,7 @@ const { class: className, open = false } = Astro.props;
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  document.querySelectorAll('[data-animated-details]').forEach((details) => {
+  document.querySelectorAll<HTMLDetailsElement>('[data-animated-details]').forEach((details) => {
     if (!(details instanceof HTMLDetailsElement)) return;
     const summary = details.querySelector('summary');
     const answer = details.querySelector('[data-details-content]');
