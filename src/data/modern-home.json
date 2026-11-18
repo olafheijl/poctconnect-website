@@ -12,7 +12,7 @@
     "title": "Actueel",
     "paragraphs": [
       "Als laboratorium eenvoudig en veilig POCT uitslagen ontvangen en de resultaten automatisch naar uw huisartsen sturen? Dat kan met het connectiviteitsplatform van poctConnect. Met ons systeem voldoet u aan de POCT- richtlijn voor huisartsenzorg. Neem contact met ons op voor een demo! Bel: 085 065 37 42",
-      "Ondersteuning nodig? Neem contact op met de servicedesk: 085 130 16 39"
+      "Bestaande klant en vragen of ondersteuning nodig? Neem contact op met de servicedesk: 085 130 16 39"
     ]
   },
   "intro": {
@@ -120,7 +120,7 @@
   "contact": {
     "eyebrow": "07 / Contact",
     "title": "Laten we de verbinding maken.",
-    "intro": "Vragen over poctConnect of een demo aanvragen? Neem contact met ons op.",
+    "intro": "Heeft u een algemene vraag, wilt u een demo aanvragen of heeft u ondersteuning nodig? Kies hieronder het juiste contactpunt.",
     "email": "info@nextdrive.nl",
     "phone": "085 065 37 42",
     "phoneHref": "+31850653742",
@@ -128,7 +128,16 @@
     "supportPhoneHref": "+31851301639",
     "supportEmail": "servicedesk@nextdrive.nl",
     "address": ["GREENIB Business Park", "Oosteinde 34", "2361 HE Warmond"],
-    "postal": ["Postbus 9", "2360 AA Warmond", "Nederland"],
-    "registration": "57151644"
+    "registration": "57151644",
+    "general": {
+      "title": "Algemene vragen & demo’s",
+      "audience": "Meer weten over poctConnect?",
+      "description": "Voor algemene vragen over poctConnect en het aanvragen van een demo kunt u contact opnemen met ons team."
+    },
+    "support": {
+      "title": "Servicedesk",
+      "audience": "Voor bestaande klanten",
+      "description": "Gebruikt u poctConnect al en heeft u vragen of ondersteuning nodig? Neem dan contact op met onze servicedesk."
+    }
   }
 }
