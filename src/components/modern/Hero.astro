@@ -1,6 +1,7 @@
 ---
 import content from '../../data/modern-home.json';
 import Icon from './Icon.astro';
+const numberFormat = new Intl.NumberFormat('nl-NL');
 ---
 
 <section class="hero" id="home" aria-labelledby="hero-title">
@@ -26,6 +27,21 @@ import Icon from './Icon.astro';
           <span aria-hidden="true">↓</span>
         </a>
       </div>
+      <dl class="hero-stats" aria-label="poctConnect in cijfers">
+        {content.hero.stats.map((stat) => (
+          <div class="hero-stat">
+            <dt>{stat.label}</dt>
+            <dd>
+              <span class="sr-only">{stat.qualifier} {numberFormat.format(stat.value)}</span>
+              <span class="stat-qualifier" aria-hidden="true">{stat.qualifier}</span>
+              <span class="stat-value" aria-hidden="true">
+                <span data-counter data-target={stat.value}>{numberFormat.format(stat.value)}</span>
+                {stat.suffix && <span class="stat-suffix">{stat.suffix}</span>}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
       <div class="hero-footnote">
         <Icon name="shield" />
         <span>Open platform. Onafhankelijk van instrument en middleware.</span>
@@ -53,3 +69,59 @@ import Icon from './Icon.astro';
     </div>
   </div>
 </section>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('[data-counter]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const format = new Intl.NumberFormat('nl-NL');
+  const frames = new Map<HTMLElement, number>();
+  const duration = 1600;
+
+  function showFinal(counter: HTMLElement) {
+    const frame = frames.get(counter);
+    if (frame !== undefined) cancelAnimationFrame(frame);
+    frames.delete(counter);
+    counter.textContent = format.format(Number(counter.dataset.target));
+  }
+
+  function countUp(counter: HTMLElement) {
+    const target = Number(counter.dataset.target);
+    if (!Number.isFinite(target) || target < 0 || motion.matches) return;
+    const started = performance.now();
+    counter.textContent = '0';
+
+    function tick(now: number) {
+      const progress = Math.min(Math.max((now - started) / duration, 0), 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      counter.textContent = format.format(Math.floor(target * eased));
+      if (progress < 1) {
+        frames.set(counter, requestAnimationFrame(tick));
+      } else {
+        showFinal(counter);
+      }
+    }
+
+    frames.set(counter, requestAnimationFrame(tick));
+  }
+
+  // Keep the final values readable without JavaScript and for reduced motion.
+  // On narrow screens, start each counter only when it comes into view.
+  if (!motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+          observer.unobserve(entry.target);
+          countUp(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    counters.forEach((counter) => observer.observe(counter));
+    motion.addEventListener('change', () => {
+      if (motion.matches) {
+        observer.disconnect();
+        counters.forEach(showFinal);
+      }
+    });
+  }
+</script>
