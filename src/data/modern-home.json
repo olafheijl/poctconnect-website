@@ -32,7 +32,11 @@
         "label": "Gebruikersaccounts",
         "suffix": "+"
       }
-    ]
+    ],
+    "statsAsOf": {
+      "date": "2026-11",
+      "label": "november 2026"
+    }
   },
   "news": {
     "title": "Actueel",
