@@ -27,7 +27,7 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
           <span aria-hidden="true">↓</span>
         </a>
       </div>
-      <dl class="hero-stats" aria-label="poctConnect in cijfers">
+      <dl class="hero-stats" aria-label="poctConnect in cijfers" aria-describedby="hero-stats-date">
         {content.hero.stats.map((stat) => (
           <div class="hero-stat">
             <dt>{stat.label}</dt>
@@ -42,6 +42,9 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
           </div>
         ))}
       </dl>
+      <p class="hero-stats-date" id="hero-stats-date">
+        Peildatum: <time datetime={content.hero.statsAsOf.date}>{content.hero.statsAsOf.label}</time>
+      </p>
       <div class="hero-footnote">
         <Icon name="shield" />
         <span>Open platform. Onafhankelijk van instrument en middleware.</span>
