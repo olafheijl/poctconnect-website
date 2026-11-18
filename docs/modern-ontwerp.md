@@ -22,10 +22,13 @@ ontwerp staat een link naar de oude versie. De vergelijkingsroute kan later verd
 Donkergroen en mint, lichte achtergrond, grotere koppen, rustigere tekstkolommen,
 nieuw ontworpen SVG-iconen en dezelfde productfoto's en bestaande klantlogo's.
 Een schematische verbinding vat de keten samen; het oorspronkelijke volledige
-ketenschema blijft uitklapbaar beschikbaar. Alle oorspronkelijke navigatieankers
-blijven bestaan. FAQ en ketenschema gebruiken dezelfde AnimatedDetails-component
-op basis van native HTML details/summary, met een rustige open- en sluitanimatie.
-Zonder JavaScript blijven de uitklappers bedienbaar; bij minder beweging vervalt de animatie.
+ketenschema staat permanent zichtbaar in een kader met titel en een link naar
+de afbeelding op volledige grootte. De afbeelding schaalt mee met de schermbreedte.
+Alle oorspronkelijke navigatieankers blijven bestaan. De FAQ gebruikt de
+AnimatedDetails-component voor rustig openen en sluiten. Zonder JavaScript
+blijven de FAQ-uitklappers bedienbaar; bij minder beweging vervalt de animatie.
+De secundaire introductieknop ‘Ontdek poctConnect’ is omlijnd en transparant;
+‘Plan een demo’ behoudt de opvallendere mintkleur.
 
 De oorspronkelijke inhoudelijke uitleg, vragen, antwoorden en Saltro-referentie
 zijn behouden. Korte nieuwe koppen en introductieteksten brengen hiërarchie aan;
