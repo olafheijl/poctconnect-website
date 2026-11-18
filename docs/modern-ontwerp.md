@@ -36,12 +36,15 @@ zichtbare adres servicedesk@nextdrive.nl.
 ## Cijfers in de introductie
 
 De gebruiker heeft de volgende cijfers aangeleverd: meer dan 650.000 verstuurde
-uitslagen, gemiddeld 10.000 uitslagen per maand en meer dan 550 aangesloten praktijken.
+uitslagen, gemiddeld 10.000 uitslagen per maand, meer dan 550 aangesloten praktijken
+en in totaal 3.300 gebruikersaccounts. Het accounttotaal omvat ook oude en gedeelde
+accounts; het is geen telling van actieve of unieke personen. Er is geen schatting
+van gebruikers gemaakt op basis van de gemiddelde bezetting van huisartsenpraktijken.
 Ze staan in hero.stats in src/data/modern-home.json en worden handmatig bijgewerkt;
 het zijn geen realtime metingen. Elke teller telt eenmaal op wanneer hij in beeld komt.
 Zonder JavaScript, zonder IntersectionObserver of bij minder beweging blijft de eindwaarde
 zichtbaar. Schermlezers krijgen direct de eindwaarde, zonder herhaalde aankondigingen.
-Op desktop staan de cijfers naast elkaar; op telefoon onder elkaar.
+Op desktop staan de vier cijfers in een raster van twee bij twee; op telefoon onder elkaar.
 
 ## Techniek
 
