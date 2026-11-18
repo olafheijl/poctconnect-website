@@ -5,14 +5,14 @@ import { resolve } from 'node:path';
 
 const root = resolve('dist');
 const modern = readFileSync(resolve(root, 'index.html'), 'utf8');
-const original = readFileSync(resolve(root, 'vergelijk/origineel/index.html'), 'utf8');
 const attributes = (html, name) =>
   [...html.matchAll(new RegExp(`\\b${name}="([^"]*)"`, 'g'))].map((match) => match[1]);
 
-test('all original section links resolve on the redesigned homepage', () => {
+test('all navigation links resolve on the homepage', () => {
   const ids = attributes(modern, 'id');
   assert.equal(ids.length, new Set(ids).size, 'Duplicate HTML ids');
-  const navigation = JSON.parse(readFileSync('src/data/navigation.json', 'utf8'));
+  const content = JSON.parse(readFileSync('src/data/modern-home.json', 'utf8'));
+  const navigation = [...content.navigation.primary, ...content.navigation.secondary];
   for (const { href } of navigation.filter((link) => link.href.startsWith('#'))) {
     assert.ok(ids.includes(href.slice(1)), `Missing original destination: ${href}`);
   }
@@ -22,7 +22,7 @@ test('all original section links resolve on the redesigned homepage', () => {
 });
 
 test('login links keep pointing to the existing production application', () => {
-  for (const html of [modern, original]) {
+  for (const html of [modern]) {
     const uiLinks = attributes(html, 'href').filter((href) => /\/ui(?:$|[/?#])/.test(href));
     assert.ok(uiLinks.length >= 1);
     assert.ok(uiLinks.every((href) => href === 'https://www.poctconnect.nl/ui'));
@@ -33,19 +33,20 @@ test('login links keep pointing to the existing production application', () => {
   );
 });
 
-test('both designs build independently and comparison does not load legacy CSS on the modern page', () => {
-  assert.match(modern, /href="\/vergelijk\/origineel\/"/);
-  assert.match(original, /class="mdl-layout/);
+test('the build contains only the modern design and no comparison link', () => {
+  assert.ok(!existsSync(resolve(root, 'vergelijk')), 'The old comparison route must not be built');
+  assert.doesNotMatch(modern, /href="[^"]*vergelijk/);
+  assert.doesNotMatch(modern, /Bekijk het oorspronkelijke ontwerp/);
   assert.doesNotMatch(modern, /class="mdl-/);
-  const modernStyles = attributes(modern, 'href').filter((href) => href.endsWith('.css'));
-  assert.ok(modernStyles.length > 0);
-  for (const css of modernStyles) {
-    assert.doesNotMatch(readFileSync(resolve(root, css.slice(1)), 'utf8'), /\.mdl-layout/);
+  const styles = attributes(modern, 'href').filter((href) => href.endsWith('.css'));
+  assert.ok(styles.length > 0);
+  for (const css of styles) {
+    assert.doesNotMatch(readFileSync(resolve(root, css.slice(1)), 'utf8'), /\\.mdl-layout/);
   }
 });
 
 test('local assets exist and images have an alt attribute', () => {
-  for (const html of [modern, original]) {
+  for (const html of [modern]) {
     for (const src of attributes(html, 'src').filter((src) => src.startsWith('/'))) {
       assert.ok(existsSync(resolve(root, src.slice(1))), `Missing asset ${src}`);
     }
@@ -56,7 +57,7 @@ test('local assets exist and images have an alt attribute', () => {
 });
 
 test('contact separates enquiries and support without forms or old postal details', () => {
-  for (const html of [modern, original]) {
+  for (const html of [modern]) {
     assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b/i);
     assert.doesNotMatch(html, /Postbus\s+9|2360\s+AA\s+Warmond|Postadres/i);
     assert.match(html, /href="mailto:info@nextdrive.nl"/);

@@ -1,9 +1,0 @@
----
-import links from '../data/navigation.json';
----
-<div class="mdl-layout__drawer" id="site-menu">
-  <nav class="mdl-navigation" aria-label="Hoofdnavigatie">
-    {links.map(({label, href}) => <a class="mdl-navigation__link" href={href}>{label}</a>)}
-    <button id="navigation_close" aria-label="Menu sluiten">×</button>
-  </nav>
-</div>

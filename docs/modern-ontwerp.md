@@ -1,4 +1,4 @@
-# Modern ontwerp — vergelijkingsversie
+# Modern ontwerp
 
 Branch: design/modern-homepage. Gebaseerd op de goedgekeurde reconstructie op
 develop/astro-homepage; die branch blijft ongewijzigd. Niet gepubliceerd.
@@ -11,11 +11,9 @@ npm ci
 npm run dev
 ```
 
-- http://localhost:4321/: nieuw ontwerp
-- http://localhost:4321/vergelijk/origineel/: oorspronkelijke reconstructie
-
-Gebruik voor beide dezelfde venstergrootte en 100% browserzoom. Onderaan het nieuwe
-ontwerp staat een link naar de oude versie. De vergelijkingsroute kan later verdwijnen.
+Open het Local- of Network-adres dat Astro toont. Deze branch bevat uitsluitend
+de moderne homepage. De oorspronkelijke reconstructie is alleen beschikbaar op
+de aparte branch develop/astro-homepage.
 
 ## Ontwerp
 
@@ -56,7 +54,8 @@ HTML, één h1, skiplink, zichtbare toetsenbordfocus, reduced-motion-ondersteuni
 responsive grid en een mobiel menu met aria-expanded en Escape-bediening.
 CSS-tokens regelen kleuren, breedtes en tussenruimtes. Het moderne ontwerp gebruikt
 geen Material Design Lite, jQuery, remote fonts of nieuwe frontend-runtimebibliotheken.
-Het legacy-ontwerp houdt zijn eigen layout en styles; beide CSS-bundels zijn gescheiden.
+De oorspronkelijke implementatie en de Material Design Lite-dependency zijn
+uit deze branch verwijderd.
 
 src/data/modern-home.json bevat gestructureerde inhoud (paragrafen, voordelen,
 FAQ en contactgegevens), zonder rauwe HTML. Geschikt als uitgangspunt voor Pages CMS;
@@ -71,14 +70,13 @@ Typecontrole, formatterconfiguratie en tests staan in de repository.
 - Het volledige contactformulier is verwijderd. Twee afzonderlijke contactblokken
   onderscheiden algemene vragen en demo’s van ondersteuning voor bestaande klanten.
 - Het vervallen postadres (Postbus 9) is verwijderd. Het kantooradres is behouden.
-  Ook de vergelijkingspagina bevat geen formulier of vervallen postadres.
 - Bellen en mailen blijven mogelijk via tel:- en mailto:-links.
 - Noindex op het moderne prototype; verwijderen bij een latere bewuste lancering.
 
 ## Verificatie
 
 `npm run check`, `npm run build` en `npm test`. De tests controleren originele
-ankerbestemmingen, vaste login-URL, bestaande assets, gescheiden legacy-CSS,
+ankerbestemmingen, vaste login-URL, bestaande assets en afwezigheid van oude routes,
 beeldbeschrijvingen, de aparte contactkanalen en afwezigheid van het formulier
 of vervallen postadres.
 Browser-QA is hier niet beschikbaar. Visuele controle op desktop en mobiel,
@@ -87,7 +85,7 @@ dit ontwerp als productierijp kan worden beschouwd.
 
 ## Bestanden nodig?
 
-Voor deze vergelijking hoeft niets te worden aangeleverd. De bestaande beelden
+Voor het huidige ontwerp hoeft niets te worden aangeleverd. De bestaande beelden
 zijn hergebruikt. Voor een definitieve versie zijn eventueel een vectorlogo en
 nieuwe product-/praktijkfoto's in hogere kwaliteit bruikbaar, maar niet vereist
 om het prototype te beoordelen.
@@ -109,7 +107,7 @@ kennismaking, verbinding met volledig ketenschema, voordelen, praktijkreferentie
 klantondersteuning, FAQ en contact. Nieuwe inhoud staat in modern-home.json;
 AudienceRoutes, Onboarding en CustomerSupport zijn afzonderlijke componenten.
 De moderne navigatie staat in dezelfde inhoudsbron en wordt door header en footer
-gedeeld. De originele vergelijkingspagina houdt zijn eigen navigatie.
+gedeeld.
 
 De cijferwaarden en peildatum zijn bij deze herindeling ongewijzigd gebleven.
 Responsive regels stapelen de nieuwe secties op telefoon. De inhoudelijke en

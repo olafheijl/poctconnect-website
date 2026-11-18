@@ -13,8 +13,7 @@
     "format:check": "prettier --check src/components/modern src/layouts/ModernLayout.astro src/pages/index.astro src/data/modern-home.json src/data/icon-paths.ts src/styles/modern.css tests docs/modern-ontwerp.md README.md package.json"
   },
   "dependencies": {
-    "astro": "^5.0.0",
-    "material-design-lite": "^1.3.0"
+    "astro": "^5.0.0"
   },
   "engines": {
     "node": ">=22.12.0"

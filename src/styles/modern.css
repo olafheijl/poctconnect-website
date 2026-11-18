@@ -1136,7 +1136,7 @@ blockquote p + p {
   color: var(--muted);
   font-size: 11px;
 }
-/* Footer and comparison route */
+/* Footer */
 .site-footer {
   background: var(--ink-deep);
   color: #c4d7ce;

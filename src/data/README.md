@@ -1,6 +1,9 @@
 # Publieke inhoud
 
-home.json bevat de geverifieerde publieke homepage als secties met id en html.
-navigation.json bevat label/href-paren. Geen interne handleidingen of /ui-inhoud.
-HTML bewaart voorlopig de bestaande bronopmaak; na goedkeuring kunnen velden
-verder worden opgesplitst voor Pages CMS. Media staan in public/img en public/media/images.
+modern-home.json bevat de gestructureerde homepage-inhoud, navigatie,
+cijfers, FAQ en contactgegevens. De moderne header en footer gebruiken dezelfde
+navigatiegegevens. icon-paths.ts bevat de SVG-iconen.
+
+Deze bestanden vormen het uitgangspunt voor toekomstig beheer met Pages CMS.
+Geen interne handleidingen, credentials of /ui-inhoud opnemen.
+Media staan in public/img en public/media/images.

@@ -1,23 +1,21 @@
-# POCT Connect — modern Astro-voorbeeld
+# POCT Connect — Astro
 
-Branch `design/modern-homepage` bevat een nieuw ontwerp naast de oorspronkelijke
-reconstructie. Geen publicatie of wijzigingen aan de live website of DNS.
+Branch `design/modern-homepage` bevat uitsluitend de moderne publieke homepage.
+De oorspronkelijke reconstructie blijft beschikbaar op de aparte branch
+`develop/astro-homepage`. Geen publicatie of wijzigingen aan de live website of DNS.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Vergelijk bij dezelfde browserzoom:
-
-- `http://localhost:4321/` — modern ontwerp
-- `http://localhost:4321/vergelijk/origineel/` — bestaande reconstructie
+Open het Local- of Network-adres dat Astro toont. De ontwikkel- en previewserver
+zijn ook bereikbaar op het lokale netwerk. Stoppen kan met Ctrl+C.
 
 Login blijft naar `https://www.poctconnect.nl/ui` verwijzen. Er is geen contactformulier.
 Algemene vragen en demo’s gaan naar info@nextdrive.nl / 085 065 37 42.
 Bestaande klanten met vragen of ondersteuning gaan naar de servicedesk:
-servicedesk@nextdrive.nl / 085 130 16 39. E-mail- en telefoonlinks werken rechtstreeks.
-Het vervallen postadres is verwijderd, ook op de vergelijkingspagina.
+servicedesk@nextdrive.nl / 085 130 16 39. Het kantooradres blijft behouden.
 
 ## Controles
 
@@ -28,19 +26,19 @@ npm test
 npm run format:check
 ```
 
-In een sandbox zonder schrijfbare gebruikersconfiguratie: zet
+In een sandbox zonder schrijfbare gebruikersconfiguratie:
 `ASTRO_TELEMETRY_DISABLED=1` voor Astro-commando's.
 
 ## Structuur
 
-- `src/pages/index.astro`: compositie van de moderne homepage
-- `src/components/modern/`: afzonderlijke secties en gedeelde componenten
-- `src/layouts/ModernLayout.astro`: moderne documentstructuur
+- `src/pages/index.astro`: de publieke homepage
+- `src/components/modern/`: secties en herbruikbare componenten
+- `src/layouts/ModernLayout.astro`: documentstructuur
 - `src/styles/modern.css`: tokens, layout en responsive stijlen
-- `src/data/modern-home.json`: gestructureerde inhoud voor toekomstig CMS-beheer
-- `src/pages/vergelijk/origineel.astro`: originele homepage met eigen legacy-stijlen
-- `public/`: lokaal opgeslagen originele afbeeldingen
-- `tests/site.test.mjs`: controles op links, assets en functionele grenzen
+- `src/data/modern-home.json`: inhoud en navigatie voor toekomstig CMS-beheer
+- `public/`: lokaal opgeslagen publieke afbeeldingen
+- `tests/site.test.mjs`: controles op navigatie, assets en contactroutes
 
-Zie [ontwerp en beperkingen](docs/modern-ontwerp.md) en de oorspronkelijke
-[inventarisatie](docs/inventarisatie.md). Browsercontrole staat nog open.
+Zie [ontwerp en beperkingen](docs/modern-ontwerp.md).
+[Inventarisatie](docs/inventarisatie.md) is een historisch brondocument.
+De recente wijzigingen moeten nog met een volledige build en in de browser worden gecontroleerd.

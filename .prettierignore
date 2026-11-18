@@ -3,6 +3,3 @@ dist/
 .astro/
 public/
 package-lock.json
-src/data/home.json
-src/pages/vergelijk/
-src/styles/legacy.css
