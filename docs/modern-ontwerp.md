@@ -50,8 +50,10 @@ Typecontrole, formatterconfiguratie en tests staan in de repository.
 - Alle Login-links blijven absoluut naar https://www.poctconnect.nl/ui verwijzen.
 - Geen /ui-implementatie of wijzigingen aan login, live website, DNS of hosting.
 - Geen chatbot, interne handleidingen of losse pagina's zoals /bridge.
-- Op uitdrukkelijk verzoek verstuurt het contactformulier niets. De verzendknop
-  is uitgeschakeld en de melding is altijd zichtbaar, ook zonder JavaScript.
+- Het volledige contactformulier is verwijderd. Twee afzonderlijke contactblokken
+  onderscheiden algemene vragen en demo’s van ondersteuning voor bestaande klanten.
+- Het vervallen postadres (Postbus 9) is verwijderd. Het kantooradres is behouden.
+  Ook de vergelijkingspagina bevat geen formulier of vervallen postadres.
 - Bellen en mailen blijven mogelijk via tel:- en mailto:-links.
 - Noindex op het moderne prototype; verwijderen bij een latere bewuste lancering.
 
@@ -59,7 +61,8 @@ Typecontrole, formatterconfiguratie en tests staan in de repository.
 
 `npm run check`, `npm run build` en `npm test`. De tests controleren originele
 ankerbestemmingen, vaste login-URL, bestaande assets, gescheiden legacy-CSS,
-beeldbeschrijvingen en het niet-versturende formulier.
+beeldbeschrijvingen, de aparte contactkanalen en afwezigheid van het formulier
+of vervallen postadres.
 Browser-QA is hier niet beschikbaar. Visuele controle op desktop en mobiel,
 menu-interacties en schermlezercontrole moeten nog worden uitgevoerd voordat
 dit ontwerp als productierijp kan worden beschouwd.
