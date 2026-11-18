@@ -400,6 +400,59 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.1em;
 }
+/* Introductory figures remain in the hero, with stable number widths. */
+.hero h1 {
+  font-size: clamp(38px, 3.6vw, 54px);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #ffffff26;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hero-stat dt {
+  margin-top: 7px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #cad9d4;
+}
+.hero-stat dd {
+  order: -1;
+  margin: 0;
+}
+.stat-qualifier {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: #cad9d4;
+}
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  color: var(--mint);
+  font-size: clamp(23px, 2.5vw, 35px);
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.stat-suffix {
+  margin-left: 2px;
+  font-size: 0.6em;
+}
+.hero .hero-footnote {
+  margin-top: 22px;
+  padding-top: 0;
+  border-top: 0;
+}
 /* News and support */
 .news-strip {
   background: #e4ede6;
@@ -555,6 +608,10 @@ h3 {
 }
 summary {
   cursor: pointer;
+}
+.technical-diagram summary svg {
+  flex-shrink: 0;
+  transition: transform 320ms ease;
 }
 .technical-diagram summary {
   display: flex;
@@ -741,10 +798,10 @@ blockquote p + p {
   margin-top: 3px;
   transition: transform 320ms ease;
 }
-.faq-list details[data-expanded='true'] > summary svg {
+[data-animated-details][data-expanded='true'] > summary svg {
   transform: rotate(45deg);
 }
-.faq-list details[data-expanded='false'] > summary svg {
+[data-animated-details][data-expanded='false'] > summary svg {
   transform: rotate(0);
 }
 .faq-list details > div {
@@ -1014,6 +1071,35 @@ blockquote p + p {
   }
 }
 @media (max-width: 699px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 4px;
+  }
+  .hero-stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    padding-block: 16px;
+  }
+  .hero-stat + .hero-stat {
+    border-top: 1px solid #ffffff1a;
+  }
+  .hero-stat dd {
+    order: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero-stat dt {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 13px;
+  }
+  .stat-value {
+    font-size: clamp(26px, 8vw, 32px);
+  }
   html {
     scroll-padding-top: 95px;
   }
