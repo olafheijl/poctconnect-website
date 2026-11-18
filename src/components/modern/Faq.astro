@@ -20,7 +20,7 @@ import SectionHeading from './SectionHeading.astro';
             {item.question}
             <Icon name="plus" />
           </summary>
-          <div>
+          <div class="faq-answer">
             <p>{item.answer}</p>
           </div>
         </details>
@@ -28,3 +28,67 @@ import SectionHeading from './SectionHeading.astro';
     </div>
   </div>
 </section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('#faq details').forEach((details) => {
+    if (!(details instanceof HTMLDetailsElement)) return;
+    const summary = details.querySelector('summary');
+    const answer = details.querySelector('.faq-answer');
+    if (!(summary instanceof HTMLElement) || !(answer instanceof HTMLElement)) return;
+
+    let expanded = details.open;
+    let animation: Animation | null = null;
+
+    function finish() {
+      details.open = expanded;
+      details.style.removeProperty('height');
+      details.style.removeProperty('overflow');
+      summary?.setAttribute('aria-expanded', String(expanded));
+      animation = null;
+    }
+
+    summary.setAttribute('aria-expanded', String(expanded));
+    summary.addEventListener('click', (event) => {
+      event.preventDefault();
+      expanded = !expanded;
+
+      // Start from the visible height so a second click can reverse smoothly.
+      const startHeight = details.getBoundingClientRect().height;
+      animation?.cancel();
+      details.open = true;
+      details.dataset.expanded = String(expanded);
+      summary.setAttribute('aria-expanded', String(expanded));
+
+      if (reducedMotion.matches || typeof details.animate !== 'function') {
+        finish();
+        return;
+      }
+
+      const style = getComputedStyle(details);
+      const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+      const endHeight =
+        summary.getBoundingClientRect().height +
+        (expanded ? answer.getBoundingClientRect().height : 0) +
+        borders;
+
+      details.style.overflow = 'hidden';
+      const nextAnimation = details.animate(
+        [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+        { duration: 320, easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)' },
+      );
+      animation = nextAnimation;
+      nextAnimation.onfinish = () => {
+        if (animation === nextAnimation) finish();
+      };
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches && animation) {
+        animation.cancel();
+        finish();
+      }
+    });
+  });
+</script>
