@@ -13,8 +13,11 @@ Vergelijk bij dezelfde browserzoom:
 - `http://localhost:4321/` — modern ontwerp
 - `http://localhost:4321/vergelijk/origineel/` — bestaande reconstructie
 
-Login blijft naar `https://www.poctconnect.nl/ui` verwijzen. Het contactformulier
-verstuurt op verzoek niets. E-mail- en telefoonlinks werken wel.
+Login blijft naar `https://www.poctconnect.nl/ui` verwijzen. Er is geen contactformulier.
+Algemene vragen en demo’s gaan naar info@nextdrive.nl / 085 065 37 42.
+Bestaande klanten met vragen of ondersteuning gaan naar de servicedesk:
+servicedesk@nextdrive.nl / 085 130 16 39. E-mail- en telefoonlinks werken rechtstreeks.
+Het vervallen postadres is verwijderd, ook op de vergelijkingspagina.
 
 ## Controles
 
