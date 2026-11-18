@@ -1,0 +1,35 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+---
+
+<section class="section customer-support" id="ondersteuning" aria-labelledby="support-title">
+  <div class="container customer-support-grid">
+    <div>
+      <p class="eyebrow">{content.support.eyebrow}</p>
+      <h2 id="support-title">{content.support.title}</h2>
+      <p class="customer-support-intro">{content.support.intro}</p>
+      <a class="button button-mint" href="https://www.poctconnect.nl/ui">
+        {content.support.loginLabel}
+        <Icon name="arrow" />
+      </a>
+    </div>
+    <div class="customer-support-panel">
+      <h3>{content.support.checklistTitle}</h3>
+      <p>{content.support.checklist}</p>
+      <a class="support-panel-phone" href={`tel:${content.contact.supportPhoneHref}`}>
+        {content.contact.supportPhone}
+      </a>
+      <a class="support-panel-email" href={`mailto:${content.contact.supportEmail}`}>
+        {content.contact.supportEmail}
+      </a>
+      <div class="support-general-route">
+        <p>{content.support.generalLabel}</p>
+        <a href="#contact-algemeen-title">
+          {content.support.generalLink}
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

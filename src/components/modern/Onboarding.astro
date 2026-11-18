@@ -1,0 +1,38 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+---
+
+<section class="section onboarding" id="kennismaking" aria-labelledby="onboarding-title">
+  <div class="container">
+    <p class="eyebrow">{content.onboarding.eyebrow}</p>
+    <h2 id="onboarding-title">{content.onboarding.title}</h2>
+    <p class="onboarding-intro">{content.onboarding.intro}</p>
+    <ol class="onboarding-steps">
+      {content.onboarding.steps.map((step, index) => (
+        <li>
+          <span class="step-number" aria-hidden="true">0{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="onboarding-preparation">
+      <div>
+        <h3>{content.onboarding.preparationTitle}</h3>
+        <ul>
+          {content.onboarding.preparation.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="onboarding-action">
+        <a class="button button-dark" href="#contact-algemeen-title">
+          {content.onboarding.action}
+          <Icon name="arrow" />
+        </a>
+        <p>{content.onboarding.note}</p>
+      </div>
+    </div>
+  </div>
+</section>

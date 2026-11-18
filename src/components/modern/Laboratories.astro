@@ -1,6 +1,7 @@
 ---
 import content from '../../data/modern-home.json';
 import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
 ---
 
 <section class="section laboratory" id="laboratoria">
@@ -37,6 +38,19 @@ import SectionHeading from './SectionHeading.astro';
           <p>{p}</p>
         ))}
       </div>
+      <div class="lab-fit">
+        <h3>{content.laboratories.fitTitle}</h3>
+        <ul>
+          {content.laboratories.fitCases.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <p>{content.laboratories.compatibility}</p>
+      </div>
+      <a class="inline-link" href="#kennismaking">
+        Wat bespreken we in een kennismaking?
+        <Icon name="arrow" />
+      </a>
     </div>
   </div>
 </section>

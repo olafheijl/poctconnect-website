@@ -1,14 +1,17 @@
 ---
 import Icon from './Icon.astro';
-const links = [
-  { href: '#poctconnect', label: 'Het platform' },
-  { href: '#laboratoria', label: 'Voor laboratoria' },
-  { href: '#waarom', label: 'Voordelen' },
-  { href: '#contact', label: 'Contact' },
-];
+import content from '../../data/modern-home.json';
+const links = content.navigation.primary;
 ---
 
 <header class="site-header">
+  <div class="customer-utility">
+    <div class="container">
+      <span>Al klant van poctConnect?</span>
+      <a href="#ondersteuning">Naar ondersteuning <span aria-hidden="true">↗</span></a>
+      <a class="utility-phone" href={`tel:${content.contact.supportPhoneHref}`}>Servicedesk {content.contact.supportPhone}</a>
+    </div>
+  </div>
   <div class="container header-inner">
     <a class="brand" href="#home" aria-label="poctConnect home">
       <img src="/img/poctconnect-logo-final.png" width="260" height="60" alt="poctConnect" />
@@ -37,9 +40,9 @@ const links = [
     {links.map((link) => (
       <a href={link.href}>{link.label}</a>
     ))}
-    <a href="#poctconnect-keten">poctConnect keten</a>
-    <a href="#wat-anderen-zeggen">Ervaringen</a>
-    <a href="#veelgestelde-vragen">Veelgestelde vragen</a>
+    {content.navigation.secondary.map((link) => (
+      <a href={link.href}>{link.label}</a>
+    ))}
   </nav>
 </header>
 <script>
