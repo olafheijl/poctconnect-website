@@ -55,13 +55,26 @@ test('local assets exist and images have an alt attribute', () => {
   }
 });
 
-test('prototype cannot submit contact messages and keeps accessible email and telephone alternatives', () => {
-  const form = modern.match(/<form\b[^>]*>[\s\S]*?<\/form>/)?.[0];
-  assert.ok(form);
-  assert.match(form, /<button\b[^>]*type="submit"[^>]*disabled/);
-  assert.doesNotMatch(form, /action="https?:/);
-  assert.match(modern, /href="mailto:info@nextdrive.nl"/);
-  assert.match(modern, /href="mailto:servicedesk@nextdrive.nl"/);
-  assert.match(modern, /href="tel:\+31850653742"/);
+test('contact separates enquiries and support without forms or old postal details', () => {
+  for (const html of [modern, original]) {
+    assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b/i);
+    assert.doesNotMatch(html, /Postbus\s+9|2360\s+AA\s+Warmond|Postadres/i);
+    assert.match(html, /href="mailto:info@nextdrive.nl"/);
+    assert.match(html, /href="mailto:servicedesk@nextdrive.nl"/);
+    assert.match(html, /href="tel:\+31850653742"/);
+    assert.match(html, /href="tel:\+31851301639"/);
+  }
+  const general = modern.match(
+    /<article\b[^>]*aria-labelledby="contact-algemeen-title"[\s\S]*?<\/article>/,
+  )?.[0];
+  const support = modern.match(
+    /<article\b[^>]*aria-labelledby="contact-servicedesk-title"[\s\S]*?<\/article>/,
+  )?.[0];
+  assert.ok(general, 'General enquiries need a separate contact block');
+  assert.ok(support, 'Support needs a separate contact block');
+  assert.match(general, /Algemene vragen &amp; demo’s/);
+  assert.match(general, /mailto:info@nextdrive.nl/);
+  assert.match(support, /Voor bestaande klanten/);
+  assert.match(support, /mailto:servicedesk@nextdrive.nl/);
   assert.equal((modern.match(/<h1\b/g) || []).length, 1);
 });
