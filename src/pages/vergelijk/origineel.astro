@@ -30,13 +30,5 @@ import sections from '../../data/home.json';
     }
     window.addEventListener('hashchange', scrollToSection);
     scrollToSection();
-    const form = document.querySelector<HTMLFormElement>('#form_contact');
-    if (form) {
-      const status = document.createElement('p');
-      status.setAttribute('role', 'status');
-      status.textContent = 'Dit formulier is nog niet aangesloten. Neem contact op via info@nextdrive.nl.';
-      form.append(status);
-      form.addEventListener('submit', event => { event.preventDefault(); status.scrollIntoView({block: 'nearest'}); });
-    }
   </script>
 </BaseLayout>
