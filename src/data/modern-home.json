@@ -49,8 +49,8 @@
     "eyebrow": "01 / Het platform",
     "title": "Alle verbindingen. Eén overzicht.",
     "paragraphs": [
-      "PoctConnect biedt een veilig en open connectiviteitsplatform voor al uw decentraal geplaatste POCT-instrumenten en werkt onafhankelijk van instrumenten middleware leverancier. PoctConnect verbindt uw decentrale POCT-instrumenten direct (bi-directioneel) met uw POCT-middleware en LIS.",
-      "Met poctConnect kunt u als laboratorium uw decentrale operators (huisartsassistenten) en patiënten identificeren en u bewaakt de kwaliteit van de uitslagen en instrumenten. PoctConnect werkt met alle gangbare POCT-instrumenten en –middleware.",
+      "poctConnect biedt een veilig en open connectiviteitsplatform voor uw decentraal geplaatste POCT-instrumenten, onafhankelijk van de leverancier van uw instrumenten of middleware. poctConnect verbindt uw decentrale POCT-instrumenten direct (bi-directioneel) met uw POCT-middleware en LIS.",
+      "Met poctConnect kunt u als laboratorium uw decentrale operators (huisartsassistenten) en patiënten identificeren en u bewaakt de kwaliteit van de uitslagen en instrumenten. poctConnect werkt met alle gangbare POCT-instrumenten en –middleware.",
       "U maakt met poctConnect decentrale diagnostiek beheersbaar en voorkomt handmatige verwerking van uitslagen."
     ]
   },
@@ -109,7 +109,7 @@
     "title": "Wat anderen zeggen over poctConnect",
     "paragraphs": [
       "\"Het Praktijklab staat voor point of care testing in de huisartsenpraktijk. Essentieel hierbij is een veilige en stabiele koppeling tussen de point of care apparatuur bij onze huisartsen, ons laboratorium en het informatiesysteem van de huisarts.",
-      "Hierdoor komen uitslagen ook direct op ons lab binnen, wat ons in staat stelt om de kwaliteit van de POCT-procedures en -gebruikers op afstand te monitoren. En de huisarts heeft na het uitvoeren van de test direct de uitslag in het dossier van de patiënt staan. PoctConnect helpt ons hier perfect mee.\""
+      "Hierdoor komen uitslagen ook direct op ons lab binnen, wat ons in staat stelt om de kwaliteit van de POCT-procedures en -gebruikers op afstand te monitoren. En de huisarts heeft na het uitvoeren van de test direct de uitslag in het dossier van de patiënt staan. poctConnect helpt ons hier perfect mee.\""
     ],
     "author": "Annelie Verweij",
     "role": "point of care coördinator Saltro"
@@ -154,7 +154,7 @@
       },
       {
         "question": "Wat heeft de decentrale locatie nodig om te kunnen werken met poctConnect?",
-        "answer": "Op de decentrale locatie waar het point of care instrument zich bevindt is een vrije netwerkpoort met internet toegang nodig, of een stabiele draadloze internetverbinding. PoctConnect communiceert via het internet met uw point of care middleware en labsystemen."
+        "answer": "Op de decentrale locatie waar het point of care instrument zich bevindt is een vrije netwerkpoort met internet toegang nodig, of een stabiele draadloze internetverbinding. poctConnect communiceert via het internet met uw point of care middleware en labsystemen."
       },
       {
         "question": "Hoe veilig is poctConnect?",
