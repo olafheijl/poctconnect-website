@@ -25,6 +25,12 @@
         "qualifier": "Meer dan",
         "label": "Aangesloten praktijken",
         "suffix": "+"
+      },
+      {
+        "value": 3300,
+        "qualifier": "In totaal",
+        "label": "Gebruikersaccounts",
+        "suffix": ""
       }
     ]
   },
