@@ -400,6 +400,19 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.1em;
 }
+.button-hero-secondary {
+  color: #fff;
+  background: transparent;
+  border-color: #ffffff66;
+}
+.button-hero-secondary:hover {
+  color: #fff;
+  background: #ffffff12;
+  border-color: #ffffffaa;
+}
+.hero .button-hero-secondary:focus-visible {
+  outline-color: var(--mint);
+}
 /* Introductory figures remain in the hero, with stable number widths. */
 .hero h1 {
   font-size: clamp(38px, 3.6vw, 54px);
@@ -607,33 +620,50 @@ h3 {
   color: var(--teal);
 }
 .technical-diagram {
-  margin-top: 32px;
-  border-top: 1px solid #c6d4c5;
+  margin: 40px 0 0;
+  overflow: hidden;
+  border: 1px solid #c6d4c5;
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.technical-diagram figcaption {
+  padding: 26px 30px;
+}
+.technical-diagram figcaption h3 {
+  font-size: 21px;
+}
+.technical-diagram figcaption p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.technical-diagram-image {
+  padding: clamp(8px, 2vw, 24px);
+  background: #4db2ac;
+}
+.technical-diagram img {
+  width: 100%;
+  height: auto;
+  margin: auto;
+}
+.diagram-original-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.diagram-original-link:hover {
+  background: #e4ede6;
 }
 summary {
   cursor: pointer;
 }
-.technical-diagram summary svg {
-  flex-shrink: 0;
-  transition: transform 320ms ease;
-}
-.technical-diagram summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 0;
-  font-size: 14px;
-}
 summary::-webkit-details-marker {
   display: none;
-}
-.technical-diagram > div {
-  background: #4db2ac;
-  padding: 24px;
-  border-radius: 6px;
-}
-.technical-diagram img {
-  margin: auto;
 }
 details[open] > summary svg {
   transform: rotate(45deg);
@@ -1214,9 +1244,6 @@ blockquote p + p {
   .chain-connector {
     line-height: 1;
     transform: rotate(90deg);
-  }
-  .technical-diagram > div {
-    padding: 8px;
   }
   .lab-visual {
     order: 2;
