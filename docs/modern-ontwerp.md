@@ -117,19 +117,22 @@ van deze herindeling konden door de onbeschikbare werkomgeving niet worden uitge
 ## Header en lablogo’s
 
 De extra klantbalk boven de hoofdnavigatie is verwijderd. Ondersteuning blijft
-bereikbaar via de hoofdnavigatie en de klantondersteuningssectie. Login blijft
-naar de bestaande /ui-omgeving verwijzen.
+bereikbaar via de hoofdnavigatie en de klantondersteuningssectie.
 
-De vijf lablogo’s worden op één vaste plek getoond in de volgorde Unilabs,
-Meander, Maasziekenhuis, Saltro, Atalmedial, waarna de reeks opnieuw begint.
-De wisseling gebeurt om de vier seconden en kan worden gepauzeerd. Er zijn
-vorige- en volgende-knoppen. Automatisch wisselen pauzeert buiten beeld, in
-een verborgen tabblad, bij muis-hover en bij toetsenbordfocus in de carrousel.
-Bij minder beweging begint de carrousel gepauzeerd en vervalt de fade.
-Zonder JavaScript blijft het eerste logo zichtbaar. Alle organisatienamen
-zijn ook als tekst beschikbaar voor schermlezers.
+De vijf lablogo’s wisselen automatisch op één vaste plek: Unilabs, Meander,
+Maasziekenhuis, Saltro, Atalmedial en vervolgens opnieuw Unilabs. De interval is
+vier seconden. Er zijn geen zichtbare namen, pijltjes, pauzeknop of positieteller.
+De afbeelding heeft wel een alt-tekst; alle namen zijn beschikbaar voor schermlezers.
+Zonder JavaScript blijft het eerste logo zichtbaar.
 
-De actuele websitebronnen zijn gecontroleerd op PoctConnect met hoofdletter P;
-die variant is niet aangetroffen. De merktekst gebruikt poctConnect. URL’s en
-bestandsnamen zijn niet aangepast. De animatielogica is met een gesimuleerde
-browseromgeving gecontroleerd; een echte build en browsercontrole blijven nodig.
+Hover, focus, viewportpositie en de bewegingsvoorkeur blokkeren het wisselen niet.
+Bij minder beweging vervalt uitsluitend de fade. De timer stopt in een verborgen
+tabblad of bij pagehide, en hervat bij terugkeer. De wissellogica is gesimuleerd
+gecontroleerd; build en echte browsercontrole blijven nog nodig.
+
+## Lokale Astro-types
+
+De verwijzing `astro/tsconfigs/strict` in tsconfig.json is de Astro-configuratie
+uit node_modules. Bij een ontbrekende configuratie eerst `npm ci` uitvoeren.
+Voer vervolgens `npm exec -- astro sync` uit en herlaad de editor als de melding
+blijft staan. Op PowerShell kan hiervoor `npm.cmd` worden gebruikt.
