@@ -113,3 +113,23 @@ De cijferwaarden en peildatum zijn bij deze herindeling ongewijzigd gebleven.
 Responsive regels stapelen de nieuwe secties op telefoon. De inhoudelijke en
 statische codecontroles zijn uitgevoerd; een volledige build en browsercontrole
 van deze herindeling konden door de onbeschikbare werkomgeving niet worden uitgevoerd.
+
+## Header en lablogo’s
+
+De extra klantbalk boven de hoofdnavigatie is verwijderd. Ondersteuning blijft
+bereikbaar via de hoofdnavigatie en de klantondersteuningssectie. Login blijft
+naar de bestaande /ui-omgeving verwijzen.
+
+De vijf lablogo’s worden op één vaste plek getoond in de volgorde Unilabs,
+Meander, Maasziekenhuis, Saltro, Atalmedial, waarna de reeks opnieuw begint.
+De wisseling gebeurt om de vier seconden en kan worden gepauzeerd. Er zijn
+vorige- en volgende-knoppen. Automatisch wisselen pauzeert buiten beeld, in
+een verborgen tabblad, bij muis-hover en bij toetsenbordfocus in de carrousel.
+Bij minder beweging begint de carrousel gepauzeerd en vervalt de fade.
+Zonder JavaScript blijft het eerste logo zichtbaar. Alle organisatienamen
+zijn ook als tekst beschikbaar voor schermlezers.
+
+De actuele websitebronnen zijn gecontroleerd op PoctConnect met hoofdletter P;
+die variant is niet aangetroffen. De merktekst gebruikt poctConnect. URL’s en
+bestandsnamen zijn niet aangepast. De animatielogica is met een gesimuleerde
+browseromgeving gecontroleerd; een echte build en browsercontrole blijven nodig.

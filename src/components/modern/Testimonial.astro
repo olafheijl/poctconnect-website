@@ -1,5 +1,6 @@
 ---
 import content from '../../data/modern-home.json';
+import LabLogoCarousel from './LabLogoCarousel.astro';
 ---
 
 <section class="section testimonial" id="wat-anderen-zeggen">
@@ -32,12 +33,6 @@ import content from '../../data/modern-home.json';
         </div>
       </div>
     </div>
-    <div class="customer-logos" aria-label="Organisaties op de bestaande website">
-      {content.logos.map((logo) => (
-        <div>
-          <img src={logo.src} alt={logo.alt} loading="lazy" width="200" height="80" />
-        </div>
-      ))}
-    </div>
+    <LabLogoCarousel />
   </div>
 </section>
