@@ -1,0 +1,26 @@
+---
+import content from '../../data/modern-home.json';
+import Icon from './Icon.astro';
+---
+
+<section class="audience-routes" aria-labelledby="audience-title">
+  <div class="container">
+    <h2 class="sr-only" id="audience-title">{content.audiences.title}</h2>
+    <div class="audience-grid">
+      {content.audiences.items.map((item) => (
+        <a class="audience-route" href={item.href}>
+          <div class="audience-route-top">
+            <p class="eyebrow">{item.eyebrow}</p>
+            <Icon name={item.icon} />
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <span class="audience-route-action">
+            {item.label}
+            <Icon name="arrow" />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
