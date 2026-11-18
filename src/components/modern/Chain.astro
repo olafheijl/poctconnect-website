@@ -1,6 +1,7 @@
 ---
 import content from '../../data/modern-home.json';
 import Icon from './Icon.astro';
+import AnimatedDetails from './AnimatedDetails.astro';
 import SectionHeading from './SectionHeading.astro';
 ---
 
@@ -41,20 +42,18 @@ import SectionHeading from './SectionHeading.astro';
         <p>Bij het laboratorium</p>
       </div>
     </div>
-    <details class="technical-diagram">
-      <summary>
+    <AnimatedDetails class="technical-diagram">
+      <Fragment slot="summary">
         Bekijk het volledige ketenschema
         <Icon name="plus" />
-      </summary>
-      <div>
-        <img
+      </Fragment>
+      <img
           src="/media/images/poct-keten.png"
           alt="Oorspronkelijk ketenschema van poctConnect met huisarts, display en router, laboratorium en de gekoppelde informatiesystemen"
           width="1133"
           height="707"
           loading="lazy"
         />
-      </div>
-    </details>
+    </AnimatedDetails>
   </div>
 </section>
