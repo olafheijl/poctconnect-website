@@ -91,3 +91,27 @@ Voor deze vergelijking hoeft niets te worden aangeleverd. De bestaande beelden
 zijn hergebruikt. Voor een definitieve versie zijn eventueel een vectorlogo en
 nieuwe product-/praktijkfoto's in hogere kwaliteit bruikbaar, maar niet vereist
 om het prototype te beoordelen.
+
+## Indeling voor nieuwe en bestaande klanten
+
+De moderne homepage biedt twee expliciete ingangen. Nieuwe laboratoria lezen
+voor wie poctConnect bedoeld is, welke situaties herkenbaar zijn en wat er in een
+kennismaking of demo besproken kan worden. Dit is een gespreksagenda, zonder
+toezegging over geschiktheid, doorlooptijd, tarieven of specifieke koppelingen.
+Configuraties, interne procedures en niet-openbare handleidingen zijn niet toegevoegd.
+
+Bestaande klanten vinden een supportlink bovenaan de pagina en een eigen sectie
+met de vaste login-URL en het telefoonnummer en e-mailadres van de servicedesk.
+Algemene vragen en demo’s blijven naar het algemene contactkanaal verwijzen.
+
+De volgorde is: introductie met cijfers, doelgroepkeuze, platform, laboratoria,
+kennismaking, verbinding met volledig ketenschema, voordelen, praktijkreferentie,
+klantondersteuning, FAQ en contact. Nieuwe inhoud staat in modern-home.json;
+AudienceRoutes, Onboarding en CustomerSupport zijn afzonderlijke componenten.
+De moderne navigatie staat in dezelfde inhoudsbron en wordt door header en footer
+gedeeld. De originele vergelijkingspagina houdt zijn eigen navigatie.
+
+De cijferwaarden en peildatum zijn bij deze herindeling ongewijzigd gebleven.
+Responsive regels stapelen de nieuwe secties op telefoon. De inhoudelijke en
+statische codecontroles zijn uitgevoerd; een volledige build en browsercontrole
+van deze herindeling konden door de onbeschikbare werkomgeving niet worden uitgevoerd.
