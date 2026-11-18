@@ -6,7 +6,27 @@
     "action": "Plan een demo",
     "secondary": "Ontdek poctConnect",
     "titleLead": "Decentrale point of care instrumenten.",
-    "titleAccent": "Veilig elektronisch verbonden."
+    "titleAccent": "Veilig elektronisch verbonden.",
+    "stats": [
+      {
+        "value": 650000,
+        "qualifier": "Meer dan",
+        "label": "Uitslagen verstuurd",
+        "suffix": "+"
+      },
+      {
+        "value": 10000,
+        "qualifier": "Gemiddeld",
+        "label": "Uitslagen per maand",
+        "suffix": ""
+      },
+      {
+        "value": 550,
+        "qualifier": "Meer dan",
+        "label": "Aangesloten praktijken",
+        "suffix": "+"
+      }
+    ]
   },
   "news": {
     "title": "Actueel",
