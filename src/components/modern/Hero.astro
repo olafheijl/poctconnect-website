@@ -18,7 +18,7 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
       </h1>
       <p class="hero-intro">{content.hero.intro}</p>
       <div class="button-group">
-        <a class="button button-mint" href="#contact">
+        <a class="button button-mint" href="#demo-aanvragen">
           {content.hero.action}
           <Icon name="arrow" />
         </a>
@@ -27,23 +27,33 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
           <span aria-hidden="true">↓</span>
         </a>
       </div>
+      <a class="hero-support-link" href="#ondersteuning">
+        Ondersteuning voor bestaande klanten
+      </a>
       <dl class="hero-stats" aria-label="poctConnect in cijfers" aria-describedby="hero-stats-date">
         {content.hero.stats.map((stat) => (
           <div class="hero-stat">
             <dt>{stat.label}</dt>
             <dd>
-              <span class="sr-only">{stat.qualifier} {numberFormat.format(stat.value)}</span>
-              <span class="stat-qualifier" aria-hidden="true">{stat.qualifier}</span>
-              <span class="stat-value" aria-hidden="true">
-                <span data-counter data-target={stat.value}>{numberFormat.format(stat.value)}</span>
-                {stat.suffix && <span class="stat-suffix">{stat.suffix}</span>}
+              <span class="sr-only">
+                {stat.qualifier} {numberFormat.format(stat.value)}
               </span>
+              <span class="stat-qualifier" aria-hidden="true">
+                {stat.qualifier}
+              </span>
+              <span class="stat-value" aria-hidden="true">
+                <span data-counter data-target={stat.value}>
+                  {numberFormat.format(stat.value)}
+                </span>
+              </span>
+              {stat.note && <span class="stat-note">{stat.note}</span>}
             </dd>
           </div>
         ))}
       </dl>
       <p class="hero-stats-date" id="hero-stats-date">
-        Peildatum: <time datetime={content.hero.statsAsOf.date}>{content.hero.statsAsOf.label}</time>
+        Peildatum:{' '}
+        <time datetime={content.hero.statsAsOf.date}>{content.hero.statsAsOf.label}</time>
       </p>
       <div class="hero-footnote">
         <Icon name="shield" />
@@ -110,14 +120,17 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
   // Keep the final values readable without JavaScript and for reduced motion.
   // On narrow screens, start each counter only when it comes into view.
   if (!motion.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-          observer.unobserve(entry.target);
-          countUp(entry.target);
-        }
-      });
-    }, { threshold: 0.25 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target instanceof HTMLElement) {
+            observer.unobserve(entry.target);
+            countUp(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 },
+    );
 
     counters.forEach((counter) => observer.observe(counter));
     motion.addEventListener('change', () => {

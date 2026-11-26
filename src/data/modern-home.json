@@ -3,7 +3,7 @@
     "eyebrow": "Connectiviteit voor decentrale diagnostiek",
     "title": "Decentrale point of care instrumenten veilig elektronisch verbonden",
     "intro": "Verbind POCT-instrumenten op externe locaties met uw middleware en LIS. Ontdek wat poctConnect voor uw laboratorium kan betekenen.",
-    "action": "Plan een demo",
+    "action": "Vraag een demo aan",
     "secondary": "Ontdek poctConnect",
     "titleLead": "Decentrale POCT.",
     "titleAccent": "Verbonden met uw laboratorium.",
@@ -11,26 +11,23 @@
       {
         "value": 650000,
         "qualifier": "Meer dan",
-        "label": "Uitslagen verstuurd",
-        "suffix": "+"
+        "label": "Uitslagen verstuurd"
       },
       {
         "value": 10000,
         "qualifier": "Gemiddeld",
-        "label": "Uitslagen per maand",
-        "suffix": "+"
+        "label": "Uitslagen per maand"
       },
       {
         "value": 550,
         "qualifier": "Meer dan",
-        "label": "Aangesloten locaties",
-        "suffix": "+"
+        "label": "Aangesloten locaties"
       },
       {
         "value": 3300,
         "qualifier": "In totaal",
         "label": "Gebruikersaccounts",
-        "suffix": "+"
+        "note": "Inclusief oude en gedeelde accounts."
       }
     ],
     "statsAsOf": {
@@ -46,25 +43,28 @@
     ]
   },
   "intro": {
-    "eyebrow": "01 / Het platform",
+    "eyebrow": "Het platform",
     "title": "Alle verbindingen. Eén overzicht.",
     "paragraphs": [
-      "poctConnect biedt een veilig en open connectiviteitsplatform voor uw decentraal geplaatste POCT-instrumenten, onafhankelijk van de leverancier van uw instrumenten of middleware. poctConnect verbindt uw decentrale POCT-instrumenten direct (bi-directioneel) met uw POCT-middleware en LIS.",
-      "Met poctConnect kunt u als laboratorium uw decentrale operators (huisartsassistenten) en patiënten identificeren en u bewaakt de kwaliteit van de uitslagen en instrumenten. poctConnect werkt met alle gangbare POCT-instrumenten en –middleware.",
-      "U maakt met poctConnect decentrale diagnostiek beheersbaar en voorkomt handmatige verwerking van uitslagen."
+      "poctConnect verbindt uw decentrale POCT-instrumenten in beide richtingen met uw POCT-middleware en LIS, onafhankelijk van de leverancier.",
+      "U identificeert operators en patiënten, bewaakt de kwaliteit van uitslagen en instrumenten en beperkt handmatige verwerking."
+    ],
+    "requirementsTitle": "Wat hebt u nodig?",
+    "requirements": [
+      "POCT-instrumenten met een netwerkaansluiting die met POCT-middleware kunnen communiceren.",
+      "Op elke decentrale locatie een vrije netwerkpoort met internettoegang of een stabiele draadloze internetverbinding."
     ]
   },
   "chain": {
-    "eyebrow": "03 / De verbinding",
+    "eyebrow": "De verbinding",
     "title": "poctConnect keten",
     "description": "Van de huisartsenpraktijk naar het laboratorium en terug."
   },
   "laboratories": {
-    "eyebrow": "02 / Voor laboratoria",
+    "eyebrow": "Voor laboratoria",
     "title": "Een volgende stap voor uw laboratorium.",
     "paragraphs": [
-      "U plaatst POCT-instrumenten steeds vaker buiten het laboratorium. Dan wilt u dat uitslagen goed terechtkomen en dat u zicht houdt op instrumenten, operators en de kwaliteit van de metingen.",
-      "poctConnect verbindt decentrale POCT-instrumenten met uw POCT-middleware en LIS. Zo maakt u decentrale diagnostiek beheersbaar en beperkt u handmatige verwerking van uitslagen."
+      "U plaatst POCT-instrumenten steeds vaker buiten het laboratorium. Dan wilt u dat uitslagen goed terechtkomen en dat u zicht houdt op instrumenten, operators en de kwaliteit van de metingen."
     ],
     "fitTitle": "Herkenbaar voor uw laboratorium?",
     "fitCases": [
@@ -178,6 +178,12 @@
     "supportEmail": "servicedesk@nextdrive.nl",
     "address": ["GREENIB Business Park", "Oosteinde 34", "2361 HE Warmond"],
     "registration": "57151644",
+    "demo": {
+      "title": "Vraag een demo aan",
+      "description": "Mail of bel ons om een demo voor uw laboratorium aan te vragen.",
+      "emailLabel": "Mail voor een demo",
+      "subject": "Demo aanvragen voor poctConnect"
+    },
     "general": {
       "title": "Algemene vragen & demo’s",
       "audience": "Voor nieuwe laboratoria en algemene vragen",
@@ -276,7 +282,6 @@
       "Hoeveel locaties u wilt aansluiten.",
       "Welke vragen of wensen u wilt bespreken."
     ],
-    "action": "Bespreek uw situatie",
     "note": "Een specifieke koppeling, planning en kosten bespreken we op basis van uw situatie."
   },
   "support": {

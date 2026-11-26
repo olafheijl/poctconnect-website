@@ -11,7 +11,9 @@ import Icon from './Icon.astro';
     <ol class="onboarding-steps">
       {content.onboarding.steps.map((step, index) => (
         <li>
-          <span class="step-number" aria-hidden="true">0{index + 1}</span>
+          <span class="step-number" aria-hidden="true">
+            0{index + 1}
+          </span>
           <h3>{step.title}</h3>
           <p>{step.description}</p>
         </li>
@@ -27,8 +29,8 @@ import Icon from './Icon.astro';
         </ul>
       </div>
       <div class="onboarding-action">
-        <a class="button button-dark" href="#contact">
-          {content.onboarding.action}
+        <a class="button button-dark" href="#demo-aanvragen">
+          {content.hero.action}
           <Icon name="arrow" />
         </a>
         <p>{content.onboarding.note}</p>
