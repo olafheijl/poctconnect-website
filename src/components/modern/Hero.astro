@@ -30,6 +30,32 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
       <a class="hero-support-link" href="#ondersteuning">
         Ondersteuning voor bestaande klanten
       </a>
+      <div class="hero-footnote">
+        <Icon name="shield" />
+        <span>Open platform. Onafhankelijk van instrument en middleware.</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img
+        class="hero-photo"
+        src="/img/banner.jpg"
+        alt="Een point of care bloedtest bij een patiënt"
+        width="2225"
+        height="1391"
+        fetchpriority="high"
+      />
+      <div class="connection-label">
+        <span class="status-dot"></span>
+        <span>
+          Van instrument
+          <br />
+          <strong>naar laboratorium.</strong>
+        </span>
+        <Icon name="network" />
+      </div>
+      <span class="photo-caption">POCT · CONNECTIVITEIT · KWALITEIT</span>
+    </div>
+    <div class="hero-metrics">
       <dl class="hero-stats" aria-label="poctConnect in cijfers" aria-describedby="hero-stats-date">
         {content.hero.stats.map((stat) => (
           <div class="hero-stat">
@@ -55,30 +81,6 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
         Peildatum:{' '}
         <time datetime={content.hero.statsAsOf.date}>{content.hero.statsAsOf.label}</time>
       </p>
-      <div class="hero-footnote">
-        <Icon name="shield" />
-        <span>Open platform. Onafhankelijk van instrument en middleware.</span>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <img
-        class="hero-photo"
-        src="/img/banner.jpg"
-        alt="Een point of care bloedtest bij een patiënt"
-        width="2225"
-        height="1391"
-        fetchpriority="high"
-      />
-      <div class="connection-label">
-        <span class="status-dot"></span>
-        <span>
-          Van instrument
-          <br />
-          <strong>naar laboratorium.</strong>
-        </span>
-        <Icon name="network" />
-      </div>
-      <span class="photo-caption">POCT · CONNECTIVITEIT · KWALITEIT</span>
     </div>
   </div>
 </section>
