@@ -27,27 +27,60 @@ import content from '../../data/modern-home.json';
     const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-logo-slide]'));
     if (slides.length < 2) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const animationOptions = { duration: 320, easing: 'ease-in-out' };
+
     let current = 0;
+    let animation: Animation | undefined;
     let timer: number | undefined;
 
     function stop() {
       if (timer !== undefined) window.clearInterval(timer);
       timer = undefined;
+      animation?.cancel();
+      animation = undefined;
+    }
+
+    function showNextLogo() {
+      slides[current].hidden = true;
+      current = (current + 1) % slides.length;
+      slides[current].hidden = false;
+    }
+
+    function advance() {
+      const outgoing = slides[current];
+      if (reducedMotion.matches || typeof outgoing.animate !== 'function') {
+        showNextLogo();
+        return;
+      }
+
+      animation = outgoing.animate(
+        [
+          { opacity: 1, transform: 'translateX(0)' },
+          { opacity: 0, transform: 'translateX(-48px)' },
+        ],
+        { ...animationOptions, fill: 'forwards' },
+      );
+      animation.onfinish = () => {
+        showNextLogo();
+        animation?.cancel();
+        animation = slides[current].animate(
+          [
+            { opacity: 0, transform: 'translateX(48px)' },
+            { opacity: 1, transform: 'translateX(0)' },
+          ],
+          animationOptions,
+        );
+      };
     }
 
     function start() {
       stop();
       if (document.hidden) return;
-      timer = window.setInterval(() => {
-        current = (current + 1) % slides.length;
-        slides.forEach((slide, index) => {
-          slide.hidden = index !== current;
-        });
-      }, 4000);
+      timer = window.setInterval(advance, 4000);
     }
 
-    // Logo changes continue without hover, focus or viewport dependencies.
-    // Reduced-motion users see an instant change instead of a fade.
+    reducedMotion.addEventListener('change', start);
     document.addEventListener('visibilitychange', start);
     window.addEventListener('pagehide', stop);
     window.addEventListener('pageshow', start);
