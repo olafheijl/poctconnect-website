@@ -970,13 +970,15 @@ blockquote p + p {
 .quote-author img {
   max-width: 130px;
   max-height: 90px;
-  padding: 10px;
   object-fit: contain;
-  background: white;
-  border: 1px solid #c8d5c5;
-  border-radius: var(--radius);
 }
 /* Native, keyboard-accessible FAQ */
+.faq {
+  background:
+    radial-gradient(ellipse 75% 100% at 0 0, #bbebdc, transparent),
+    radial-gradient(ellipse 75% 100% at 100% 100%, #cde9f7, transparent),
+    var(--paper);
+}
 .faq-layout {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
