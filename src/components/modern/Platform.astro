@@ -13,15 +13,21 @@ import Icon from './Icon.astro';
           <p>{p}</p>
         ))}
       </div>
+      <div class="platform-requirements">
+        <h3>{content.intro.requirementsTitle}</h3>
+        <ul>
+          {content.intro.requirements.map((requirement) => (
+            <li>{requirement}</li>
+          ))}
+        </ul>
+      </div>
       <a class="inline-link" href="#poctconnect-keten">
         Zo werkt de verbinding
         <Icon name="arrow" />
       </a>
     </div>
     <div class="instrument-composition">
-      <div class="image-index">
-        IN DE PRAKTIJK
-      </div>
+      <div class="image-index">IN DE PRAKTIJK</div>
       <img
         class="instrument-large"
         src="/media/images/poct1.jpg"

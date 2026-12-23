@@ -27,10 +27,29 @@ const channels = [
     <SectionHeading eyebrow={contact.eyebrow} title={contact.title}>
       <p>{contact.intro}</p>
     </SectionHeading>
+    <article id="demo-aanvragen" class="contact-channel demo-contact" aria-labelledby="demo-title">
+      <h3 id="demo-title">{contact.demo.title}</h3>
+      <p class="contact-channel-description">{contact.demo.description}</p>
+      <div class="button-group">
+        <a
+          class="button button-mint"
+          href={`mailto:${contact.email}?subject=${encodeURIComponent(contact.demo.subject)}`}
+        >
+          {contact.demo.emailLabel}
+          <Icon name="arrow" />
+        </a>
+        <a class="contact-phone" href={`tel:${contact.phoneHref}`}>
+          Bel {contact.phone}
+        </a>
+      </div>
+    </article>
     <div class="contact-channels">
       {channels.map((channel) => (
         <article
-          class:list={['contact-channel', { 'contact-channel-support': channel.id === 'servicedesk' }]}
+          class:list={[
+            'contact-channel',
+            { 'contact-channel-support': channel.id === 'servicedesk' },
+          ]}
           aria-labelledby={`contact-${channel.id}-title`}
         >
           <p class="eyebrow">{channel.audience}</p>
@@ -40,7 +59,9 @@ const channels = [
             {channel.email}
             <Icon name="arrow" />
           </a>
-          <a class="contact-phone" href={`tel:${channel.phoneHref}`}>{channel.phone}</a>
+          <a class="contact-phone" href={`tel:${channel.phoneHref}`}>
+            {channel.phone}
+          </a>
         </article>
       ))}
     </div>

@@ -18,25 +18,18 @@ import SectionHeading from './SectionHeading.astro';
     >
       <div>
         <Icon name="instrument" />
-        <span>01</span>
         <h3>POCT-instrument</h3>
         <p>Bij de huisarts</p>
       </div>
-      <span class="chain-connector" aria-hidden="true">
-        ↔
-      </span>
+      <span class="chain-connector" aria-hidden="true"></span>
       <div class="chain-core">
-        <Icon name="network" />
-        <span>02</span>
+        <span class="chain-glass" aria-hidden="true"></span>
         <h3>poctConnect</h3>
         <p>Veilig elektronisch verbonden</p>
       </div>
-      <span class="chain-connector" aria-hidden="true">
-        ↔
-      </span>
+      <span class="chain-connector" aria-hidden="true"></span>
       <div>
         <Icon name="results" />
-        <span>03</span>
         <h3>Middleware & LIS</h3>
         <p>Bij het laboratorium</p>
       </div>
@@ -55,11 +48,21 @@ import SectionHeading from './SectionHeading.astro';
           loading="lazy"
         />
       </div>
-      <a class="diagram-original-link" href="/media/images/poct-keten.png" target="_blank" rel="noopener">
-        Bekijk het schema op volledige grootte
-        <span class="sr-only">(opent in een nieuw tabblad)</span>
-        <span aria-hidden="true">↗</span>
-      </a>
     </figure>
   </div>
 </section>
+
+<script>
+  const chain = document.querySelector('.chain-steps');
+  if (chain && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        chain.classList.add('in-view');
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(chain);
+  }
+</script>

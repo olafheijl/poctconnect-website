@@ -79,3 +79,46 @@ test('contact separates enquiries and support without forms or old postal detail
   assert.match(support, /mailto:servicedesk@nextdrive.nl/);
   assert.equal((modern.match(/<h1\b/g) || []).length, 1);
 });
+
+test('bridge routes retain their handbook links, anchors and images', () => {
+  const routes = {
+    bridge: [],
+    dragino: ['Bridge', 'lampjes', 'Storingen'],
+    'cudy-ac1200': ['Bridge', 'Storingen', 'Wifi'],
+    'cudy-wr3000': ['Bridge'],
+  };
+
+  assert.ok(attributes(modern, 'href').includes('/bridge'));
+  for (const [route, sections] of Object.entries(routes)) {
+    const html = readFileSync(resolve(root, route, 'index.html'), 'utf8');
+    const links = attributes(html, 'href');
+    const ids = attributes(html, 'id');
+    const imageSources = [...html.matchAll(/<img\b[^>]*>/g)].flatMap(([image]) =>
+      attributes(image, 'src'),
+    );
+
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, route);
+    assert.ok(links.includes('/#ondersteuning'), route);
+    for (const link of links.filter((href) => href.startsWith('#'))) {
+      assert.ok(ids.includes(link.slice(1)), `${route}: missing anchor ${link}`);
+    }
+    assert.ok(
+      imageSources.some((src) => src.startsWith('/media/bridges/')),
+      route,
+    );
+    for (const image of imageSources.filter((src) => src.startsWith('/'))) {
+      assert.ok(existsSync(resolve(root, image.slice(1))), `Missing image ${image}`);
+    }
+
+    if (route === 'bridge') {
+      for (const model of Object.keys(routes).slice(1)) {
+        assert.ok(links.includes(`/${model}`), `Missing link to ${model}`);
+      }
+    } else {
+      assert.ok(links.includes('/bridge'), route);
+      for (const id of sections) {
+        assert.ok(links.includes(`#${id}`) && ids.includes(id), `${route}: missing section ${id}`);
+      }
+    }
+  }
+});

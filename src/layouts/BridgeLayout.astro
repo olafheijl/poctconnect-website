@@ -1,0 +1,33 @@
+---
+import ModernLayout from './ModernLayout.astro';
+import Header from '../components/modern/Header.astro';
+import Footer from '../components/modern/Footer.astro';
+import '../styles/bridges.css';
+
+interface Props {
+  title: string;
+  description: string;
+  model?: boolean;
+}
+
+const { title, description, model = false } = Astro.props;
+---
+
+<ModernLayout title={`${title} | poctConnect`} description={description}>
+  <Header homePage={false} />
+  <main id="main">
+    <section class="hero bridge-hero" aria-labelledby="bridge-title">
+      <div class="container">
+        {model && (
+          <a class="bridge-back" href="/bridge">
+            ← Alle bridges
+          </a>
+        )}
+        <h1 id="bridge-title">{title}</h1>
+        <p>{description}</p>
+      </div>
+    </section>
+    <slot />
+  </main>
+  <Footer homePage={false} />
+</ModernLayout>

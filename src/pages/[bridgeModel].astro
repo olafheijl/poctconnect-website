@@ -1,0 +1,52 @@
+---
+import BridgeLayout from '../layouts/BridgeLayout.astro';
+import { bridges } from '../data/bridges';
+import DraginoGuide from '../data/bridge-guides/dragino.md';
+import Ac1200Guide from '../data/bridge-guides/cudy-ac1200.md';
+import Wr3000Guide from '../data/bridge-guides/cudy-wr3000.md';
+
+export function getStaticPaths() {
+  const guides = {
+    dragino: DraginoGuide,
+    'cudy-ac1200': Ac1200Guide,
+    'cudy-wr3000': Wr3000Guide,
+  };
+
+  return bridges.map((bridge) => ({
+    params: { bridgeModel: bridge.slug },
+    props: { bridge, Guide: guides[bridge.slug] },
+  }));
+}
+
+const { bridge, Guide } = Astro.props;
+---
+
+<BridgeLayout
+  title={bridge.name}
+  description={`Handleiding voor de poctConnect-bridge ${bridge.name}.`}
+  model
+>
+  <div class="section container bridge-guide">
+    <aside class="bridge-guide-sidebar">
+      <img
+        src={`/media/bridges/${bridge.slug}.webp`}
+        alt={`${bridge.name} bridge`}
+        width="960"
+        height="960"
+      />
+      <nav class="bridge-panel" aria-label="Op deze pagina">
+        <h2>Op deze pagina</h2>
+        <ul>
+          {bridge.sections.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+    <article class="bridge-guide-content">
+      <Guide />
+    </article>
+  </div>
+</BridgeLayout>
