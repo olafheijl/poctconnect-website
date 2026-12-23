@@ -118,20 +118,12 @@
       "alt": "Unilabs"
     },
     {
-      "src": "/media/images/logo-meander.png",
-      "alt": "Meander Medisch Centrum"
-    },
-    {
       "src": "/media/images/logo-maasziekenhuis.png",
       "alt": "Maasziekenhuis Pantein"
     },
     {
-      "src": "/media/images/logo-saltro.png",
-      "alt": "Saltro"
-    },
-    {
-      "src": "/media/images/atal_medial_Logo.webp",
-      "alt": "Atalmedial"
+      "src": "/media/images/logo-meander.png",
+      "alt": "Meander Medisch Centrum"
     }
   ],
   "faq": {
