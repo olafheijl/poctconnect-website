@@ -7,8 +7,12 @@ const { class: className, open = false } = Astro.props;
 ---
 
 <details class={className} open={open} data-animated-details>
-  <summary><slot name="summary" /></summary>
-  <div data-details-content><slot /></div>
+  <summary>
+    <slot name="summary" />
+  </summary>
+  <div data-details-content>
+    <slot />
+  </div>
 </details>
 
 <script>

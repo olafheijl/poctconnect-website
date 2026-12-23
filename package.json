@@ -9,8 +9,8 @@
     "preview": "astro preview --host 0.0.0.0",
     "test": "node tests/site.test.mjs",
     "check": "astro check",
-    "format": "prettier --write src/components/modern src/layouts/ModernLayout.astro src/pages/index.astro src/data/modern-home.json src/data/icon-paths.ts src/styles/modern.css tests docs/modern-ontwerp.md README.md package.json",
-    "format:check": "prettier --check src/components/modern src/layouts/ModernLayout.astro src/pages/index.astro src/data/modern-home.json src/data/icon-paths.ts src/styles/modern.css tests docs/modern-ontwerp.md README.md package.json"
+    "format": "prettier --write src tests astro.config.mjs README.md package.json .github/workflows",
+    "format:check": "prettier --check src tests astro.config.mjs README.md package.json .github/workflows"
   },
   "dependencies": {
     "astro": "^5.0.0"

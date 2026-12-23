@@ -128,22 +128,18 @@ h3 {
 .prose p:first-child {
   margin-top: 28px;
 }
-.inline-link,
-.text-link {
+.inline-link {
   display: inline-flex;
   align-items: center;
   gap: 18px;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-}
-.inline-link {
   margin-top: 32px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--ink);
 }
-.inline-link:hover,
-.text-link:hover {
+.inline-link:hover {
   color: var(--teal);
 }
 .button {
@@ -247,24 +243,16 @@ h3 {
 .platform-requirements li + li {
   margin-top: 6px;
 }
-.demo-contact {
-  margin-top: 40px;
-}
-.demo-contact .button-group {
-  align-items: center;
-  margin-top: 16px;
-}
-.demo-contact .contact-phone {
-  margin: 0;
-}
 
 /* Navigation */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--paper);
   border-bottom: 1px solid var(--line);
+  transition: transform 320ms ease-in-out;
+  background: #f9fffcf2;
+  backdrop-filter: blur(18px);
 }
 .site-header.is-hidden:not(:has(:focus-visible)) {
   transform: translateY(-100%);
@@ -339,9 +327,10 @@ h3 {
 }
 /* Hero: editorial two-column composition, product photograph stays recognizable. */
 .hero {
-  background: var(--ink-deep);
   color: white;
   overflow: hidden;
+  background: radial-gradient(ellipse at 0% 15%, #084340, transparent 48%), #012826;
+  isolation: isolate;
 }
 .hero-grid {
   display: grid;
@@ -362,20 +351,13 @@ h3 {
   flex: 0 0 auto;
 }
 .hero h1 span {
-  color: var(--mint);
+  color: #98efda;
 }
 .hero-intro {
   color: #cad9d4;
   max-width: 440px;
   margin-block: 26px 32px;
   font-size: 17px;
-}
-.hero .text-link {
-  color: white;
-  font-size: 13px;
-}
-.hero .text-link:hover {
-  color: var(--mint);
 }
 .hero-footnote {
   display: flex;
@@ -393,49 +375,62 @@ h3 {
 }
 .hero-visual {
   position: relative;
-  min-height: clamp(360px, 31vw, 465px);
-  align-self: stretch;
+  align-self: center;
+  aspect-ratio: 1;
+  width: 100%;
+  min-height: 0;
 }
 .hero-photo {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
   object-position: 49% center;
-  border-radius: 150px 8px 8px 8px;
+  border-radius: 0;
+  inset: -6%;
+  width: 112%;
+  max-width: none;
+  height: 112%;
+  mask-image:
+    linear-gradient(transparent, black 5% 95%, transparent),
+    linear-gradient(90deg, transparent, black 4% 96%, transparent);
+  mask-composite: intersect;
 }
 .connection-label {
   position: absolute;
   display: flex;
   align-items: center;
   gap: 15px;
-  bottom: 52px;
-  left: -32px;
-  padding: 23px 26px;
-  background: var(--paper);
-  color: var(--ink);
-  border-radius: 5px;
   box-shadow: 0 16px 40px #102f2d21;
   font-size: 14px;
-  line-height: 1.6;
+  color: white;
+  background: #052e30bf;
+  border: 1px solid #dbfff98c;
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  left: auto;
+  right: 0;
+  bottom: 15%;
+  padding: 14px 19px;
+  line-height: 1.4;
 }
 .connection-label .status-dot {
-  background: var(--teal);
+  background: #9affe6;
+  box-shadow: 0 0 12px #63ffce;
 }
 .connection-label > svg {
-  margin-left: 28px;
   width: 30px;
   height: 30px;
+  color: var(--mint);
+  margin-left: 8px;
 }
 .photo-caption {
   position: absolute;
-  right: 20px;
-  bottom: 18px;
-  color: var(--ink-deep);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  right: 0;
+  bottom: 0;
+  color: #beede4;
+  font: 10px monospace;
+  letter-spacing: 0.15em;
 }
 .button-hero-secondary {
   color: #fff;
@@ -452,10 +447,15 @@ h3 {
 }
 /* Introductory figures remain in the hero, with stable number widths. */
 .hero h1 {
-  font-size: clamp(38px, 3.6vw, 54px);
+  font-size: clamp(38px, 4.55vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+  text-wrap: initial;
 }
 .hero-metrics {
   grid-column: 1 / -1;
+  position: relative;
 }
 .hero-stats {
   display: grid;
@@ -464,6 +464,7 @@ h3 {
   margin: 0;
   padding-top: 24px;
   border-top: 1px solid #ffffff26;
+  border-color: #baffea47;
 }
 .hero-stat {
   display: flex;
@@ -488,13 +489,13 @@ h3 {
 .stat-value {
   display: flex;
   align-items: baseline;
-  color: var(--mint);
-  font-size: clamp(23px, 2.5vw, 35px);
   line-height: 1.2;
-  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
   white-space: nowrap;
+  font-weight: 400;
+  font-size: clamp(28px, 3vw, 46px);
+  color: #abf4e3;
 }
 .hero-stats-date {
   margin-top: 14px;
@@ -587,73 +588,6 @@ h3 {
 .lab-fit > p {
   color: var(--muted);
   font-size: 13px;
-}
-.onboarding {
-  background: #e9eee4;
-  border-block: 1px solid var(--line);
-}
-.onboarding h2 {
-  max-width: 780px;
-}
-.onboarding-intro {
-  max-width: 720px;
-  margin-top: 24px;
-  color: var(--muted);
-}
-.onboarding-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px;
-  margin: 45px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.onboarding-steps li {
-  border-top: 1px solid #bdcdbd;
-  padding-top: 22px;
-}
-.step-number {
-  display: block;
-  margin-bottom: 26px;
-  color: var(--teal);
-  font-size: 13px;
-  font-weight: 650;
-}
-.onboarding-steps h3 {
-  font-size: 21px;
-}
-.onboarding-steps p {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 15px;
-}
-.onboarding-preparation {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
-  align-items: center;
-  margin-top: 45px;
-  padding: 30px;
-  border: 1px solid #c7d4c4;
-  border-radius: var(--radius);
-  background: var(--paper);
-}
-.onboarding-preparation h3 {
-  font-size: 18px;
-}
-.onboarding-preparation ul {
-  margin: 16px 0 0;
-  padding-left: 20px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.onboarding-preparation li + li {
-  margin-top: 8px;
-}
-.onboarding-action > p {
-  margin-top: 15px;
-  color: var(--muted);
-  font-size: 12px;
 }
 .customer-support {
   background: var(--ink-deep);
@@ -894,8 +828,11 @@ details[open] > summary svg {
 }
 /* Six benefits */
 .benefits {
-  background: var(--ink);
   color: white;
+  background:
+    linear-gradient(100deg, #012826 35%, #012826dc),
+    url(/img/links.webp) right center / auto 130% no-repeat,
+    #012826;
 }
 .benefits .eyebrow {
   color: var(--mint);
@@ -976,8 +913,7 @@ blockquote p + p {
 .faq {
   background:
     radial-gradient(ellipse 75% 100% at 0 0, #bbebdc, transparent),
-    radial-gradient(ellipse 75% 100% at 100% 100%, #cde9f7, transparent),
-    var(--paper);
+    radial-gradient(ellipse 75% 100% at 100% 100%, #cde9f7, transparent), var(--paper);
 }
 .faq-layout {
   display: grid;
@@ -1187,9 +1123,6 @@ blockquote p + p {
   .brand img {
     width: 185px;
   }
-  .hero-grid {
-    column-gap: 35px;
-  }
   .faq-layout {
     gap: 50px;
   }
@@ -1216,25 +1149,11 @@ blockquote p + p {
     grid-template-columns: 1.1fr 0.9fr;
     padding-block: 42px 32px;
   }
-  .hero h1 {
-    font-size: 42px;
-  }
-  .hero-photo {
-    border-top-left-radius: 90px;
-  }
   .hero .button-group {
     gap: 20px;
   }
-  .hero-footnote {
-    margin-top: 28px;
-  }
   .connection-label {
-    padding: 18px;
     font-size: 12px;
-    left: -15px;
-  }
-  .connection-label > svg {
-    margin-left: 4px;
   }
   .split-grid {
     gap: 35px;
@@ -1262,8 +1181,6 @@ blockquote p + p {
     max-height: calc(100svh - 76px);
   }
   .audience-grid,
-  .onboarding-steps,
-  .onboarding-preparation,
   .customer-support-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1275,20 +1192,12 @@ blockquote p + p {
     border-top: 1px solid #185f5140;
     padding: 32px 0 0;
   }
-  .onboarding-steps {
-    gap: 28px;
-  }
-  .step-number {
-    margin-bottom: 16px;
-  }
   .customer-support-panel {
     border: 0;
     border-top: 1px solid #ffffff40;
     padding: 32px 0 0;
   }
-  .onboarding-preparation {
-    gap: 28px;
-  }
+
   .hero-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -1297,9 +1206,6 @@ blockquote p + p {
   .hero-stat:nth-child(n + 3) {
     padding-top: 12px;
     border-top: 1px solid #ffffff1a;
-  }
-  .stat-value {
-    font-size: clamp(23px, 6vw, 30px);
   }
   html {
     scroll-padding-top: 95px;
@@ -1330,9 +1236,6 @@ blockquote p + p {
     gap: 24px;
     padding-block: 30px 28px;
   }
-  .hero h1 {
-    font-size: clamp(37px, 8.5vw, 53px);
-  }
   .hero-intro {
     margin-block: 18px 20px;
     font-size: 16px;
@@ -1340,20 +1243,8 @@ blockquote p + p {
   .hero-footnote {
     font-size: 12px;
   }
-  .hero-visual {
-    min-height: clamp(215px, 58vw, 320px);
-  }
   .hero-photo {
-    border-top-left-radius: 80px;
     object-position: 47% center;
-  }
-  .connection-label {
-    bottom: 35px;
-    left: 0;
-  }
-  .photo-caption {
-    right: 24px;
-    bottom: 13px;
   }
   .split-grid,
   .faq-layout {
@@ -1441,9 +1332,6 @@ blockquote p + p {
     gap: 6px;
     padding: 8px;
   }
-  .hero h1 {
-    font-size: 33px;
-  }
   .benefit-grid {
     grid-template-columns: 1fr;
   }
@@ -1459,42 +1347,6 @@ blockquote p + p {
   }
 }
 /* Optical links */
-.site-header {
-  transition: transform 320ms ease-in-out;
-  background: #f9fffcf2;
-  backdrop-filter: blur(18px);
-}
-.hero {
-  background: radial-gradient(ellipse at 0% 15%, #084340, transparent 48%), #012826;
-  isolation: isolate;
-}
-.hero h1 {
-  font-size: clamp(38px, 4.55vw, 68px);
-  line-height: 1.04;
-  letter-spacing: -0.055em;
-  font-weight: 400;
-  text-wrap: initial;
-}
-.hero h1 span {
-  color: #98efda;
-}
-.hero-visual {
-  align-self: center;
-  aspect-ratio: 1;
-  width: 100%;
-  min-height: 0;
-}
-.hero-photo {
-  border-radius: 0;
-  inset: -6%;
-  width: 112%;
-  max-width: none;
-  height: 112%;
-  mask-image:
-    linear-gradient(transparent, black 5% 95%, transparent),
-    linear-gradient(90deg, transparent, black 4% 96%, transparent);
-  mask-composite: intersect;
-}
 .hero-visual::before,
 .hero-visual::after {
   content: '';
@@ -1510,51 +1362,6 @@ blockquote p + p {
   border-style: dashed;
   opacity: 0.5;
   z-index: -1;
-}
-.connection-label {
-  color: white;
-  background: #052e30bf;
-  border: 1px solid #dbfff98c;
-  backdrop-filter: blur(16px);
-  border-radius: 16px;
-  left: auto;
-  right: 0;
-  bottom: 15%;
-  padding: 14px 19px;
-  line-height: 1.4;
-}
-.connection-label .status-dot {
-  background: #9affe6;
-  box-shadow: 0 0 12px #63ffce;
-}
-.connection-label > svg {
-  color: var(--mint);
-  margin-left: 8px;
-}
-.photo-caption {
-  right: 0;
-  bottom: 0;
-  color: #beede4;
-  font: 10px monospace;
-  letter-spacing: 0.15em;
-}
-.hero-metrics {
-  position: relative;
-}
-.hero-stats {
-  border-color: #baffea47;
-}
-.stat-value {
-  font-weight: 400;
-  font-size: clamp(28px, 3vw, 46px);
-  color: #abf4e3;
-}
-
-.benefits {
-  background:
-    linear-gradient(100deg, #012826 35%, #012826dc),
-    url(/img/links.webp) right center / auto 130% no-repeat,
-    #012826;
 }
 @media (max-width: 850px) {
   .contact {

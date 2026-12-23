@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../paths';
 import BridgeLayout from '../layouts/BridgeLayout.astro';
 import { bridges } from '../data/bridges';
 import DraginoGuide from '../data/bridge-guides/dragino.md';
@@ -29,7 +30,7 @@ const { bridge, Guide } = Astro.props;
   <div class="section container bridge-guide">
     <aside class="bridge-guide-sidebar">
       <img
-        src={`/media/bridges/${bridge.slug}.webp`}
+        src={sitePath(`/media/bridges/${bridge.slug}.webp`)}
         alt={`${bridge.name} bridge`}
         width="960"
         height="960"

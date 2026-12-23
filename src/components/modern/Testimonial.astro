@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../paths';
 import content from '../../data/modern-home.json';
 ---
 
@@ -23,7 +24,7 @@ import content from '../../data/modern-home.json';
             {content.testimonial.role}
           </span>
           <img
-            src="/media/images/logo-saltro.png"
+            src={sitePath('/media/images/logo-saltro.png')}
             alt="Saltro"
             width="185"
             height="101"
@@ -34,7 +35,11 @@ import content from '../../data/modern-home.json';
     </div>
     <div id="lablogos">
       {content.logos.map((logo) => (
-        <span role="img" aria-label={logo.alt} style={{ '--logo': `url(${logo.src})` }}></span>
+        <span
+          role="img"
+          aria-label={logo.alt}
+          style={{ '--logo': `url(${sitePath(logo.src)})` }}
+        ></span>
       ))}
     </div>
   </div>

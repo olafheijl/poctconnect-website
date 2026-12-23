@@ -33,13 +33,6 @@
       "label": "november 2026"
     }
   },
-  "news": {
-    "title": "Actueel",
-    "paragraphs": [
-      "Als laboratorium eenvoudig en veilig POCT uitslagen ontvangen en de resultaten automatisch naar uw huisartsen sturen? Dat kan met het connectiviteitsplatform van poctConnect. Met ons systeem voldoet u aan de POCT- richtlijn voor huisartsenzorg. Neem contact met ons op voor een demo! Bel: 085 065 37 42",
-      "Bestaande klant en vragen of ondersteuning nodig? Neem contact op met de servicedesk: 085 130 16 39"
-    ]
-  },
   "intro": {
     "eyebrow": "Het platform",
     "title": "Alle verbindingen. Eén overzicht.",
@@ -225,7 +218,8 @@
         "href": "#veelgestelde-vragen",
         "label": "Veelgestelde vragen"
       }
-    ]
+    ],
+    "loginUrl": "https://www.poctconnect.nl/ui"
   },
   "audiences": {
     "title": "Waar kunnen we u mee helpen?",

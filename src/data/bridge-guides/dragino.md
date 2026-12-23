@@ -8,7 +8,7 @@ Sluit de kabels van links naar rechts aan:
 2. **WAN-poort.** Sluit de netwerkkabel van de praktijk aan. Bij gebruik van wifi blijft deze poort leeg.
 3. **LAN-poort.** De netwerkkabel naar de POC-analyzer moet altijd aangesloten zijn.
 
-<img src="/media/bridges/dragino-aansluiting.webp" alt="Dragino met van links naar rechts de aansluiting voor voeding, WAN en LAN" width="1200" height="789" loading="lazy">
+<img src="../media/bridges/dragino-aansluiting.webp" alt="Dragino met van links naar rechts de aansluiting voor voeding, WAN en LAN" width="1200" height="789" loading="lazy">
 
 De USB-poort aan de zijkant wordt niet gebruikt.
 
@@ -16,7 +16,7 @@ De USB-poort aan de zijkant wordt niet gebruikt.
 
 De Dragino is er met groene en met rode lampjes. Kijk naar de iconen om te zien wat elk lampje aangeeft.
 
-<img src="/media/bridges/dragino-lampjes.webp" alt="De zes statuslampjes en hun iconen op de bovenkant van de Dragino" width="1200" height="857" loading="lazy">
+<img src="../media/bridges/dragino-lampjes.webp" alt="De zes statuslampjes en hun iconen op de bovenkant van de Dragino" width="1200" height="857" loading="lazy">
 
 - **Aan-uitknop.** Brandt continu als de bridge stroom heeft.
 - **Hartje.** Dit lampje speelt geen rol bij het controleren van de verbinding.

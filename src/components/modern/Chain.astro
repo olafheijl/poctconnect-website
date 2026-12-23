@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../paths';
 import content from '../../data/modern-home.json';
 import Icon from './Icon.astro';
 import SectionHeading from './SectionHeading.astro';
@@ -41,7 +42,7 @@ import SectionHeading from './SectionHeading.astro';
       </figcaption>
       <div class="technical-diagram-image">
         <img
-          src="/media/images/poct-keten.png"
+          src={sitePath('/media/images/poct-keten.png')}
           alt="Ketenschema van poctConnect met huisarts, display en router, laboratorium en de gekoppelde informatiesystemen"
           width="1133"
           height="707"

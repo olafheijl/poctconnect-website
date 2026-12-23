@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../paths';
 import content from '../../data/modern-home.json';
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
@@ -8,7 +9,7 @@ import Icon from './Icon.astro';
   <div class="container split-grid">
     <div class="lab-visual">
       <img
-        src="/media/images/poct-gebruikers.jpg"
+        src={sitePath('/media/images/poct-gebruikers.jpg')}
         alt="Zorgverlener en patiënt bij een point of care onderzoek"
         width="1690"
         height="663"
@@ -24,7 +25,7 @@ import Icon from './Icon.astro';
       </div>
       <img
         class="lab-instrument"
-        src="/media/images/poct3.png"
+        src={sitePath('/media/images/poct3.png')}
         alt="Bloedafname met een vingerprik"
         width="758"
         height="363"

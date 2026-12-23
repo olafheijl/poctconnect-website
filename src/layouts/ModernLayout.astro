@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../paths';
 import '../styles/modern.css';
 interface Props {
   title: string;
@@ -14,7 +15,7 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#123e3a" />
-    <link rel="icon" type="image/png" href="/img/favicon.png" />
+    <link rel="icon" type="image/png" href={sitePath('/img/favicon.png')} />
     <title>{title}</title>
   </head>
   <body>

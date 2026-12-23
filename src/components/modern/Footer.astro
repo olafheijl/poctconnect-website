@@ -1,4 +1,5 @@
 ---
+import { homeLink } from '../../paths';
 import content from '../../data/modern-home.json';
 const navigation = [...content.navigation.primary, ...content.navigation.secondary];
 
@@ -6,12 +7,11 @@ interface Props {
   homePage?: boolean;
 }
 const { homePage = true } = Astro.props;
-const homeLink = (href: string) => (homePage || !href.startsWith('#') ? href : `/${href}`);
 ---
 
 <footer class="site-footer">
   <div class="container footer-top">
-    <a class="footer-wordmark" href={homeLink('#home')} aria-label="poctConnect home">
+    <a class="footer-wordmark" href={homeLink('#home', homePage)} aria-label="poctConnect home">
       poct<strong>Connect</strong>
       <span>Veilig verbonden.</span>
     </a>
@@ -19,12 +19,12 @@ const homeLink = (href: string) => (homePage || !href.startsWith('#') ? href : `
       {navigation
         .filter((link) => link.label !== 'Login')
         .map((link) => (
-          <a href={homeLink(link.href)}>{link.label}</a>
+          <a href={homeLink(link.href, homePage)}>{link.label}</a>
         ))}
     </nav>
   </div>
   <div class="container footer-bottom">
     <span>© {new Date().getFullYear()} poctConnect</span>
-    <a href="https://www.poctconnect.nl/ui">Login op poctConnect</a>
+    <a href={content.navigation.loginUrl}>Login op poctConnect</a>
   </div>
 </footer>

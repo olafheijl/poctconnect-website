@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = resolve('dist');
+const base = (process.env.PAGES_BASE || '').replace(/\/$/, '');
+const pages = readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.html'));
 const modern = readFileSync(resolve(root, 'index.html'), 'utf8');
 const attributes = (html, name) =>
   [...html.matchAll(new RegExp(`\\b${name}="([^"]*)"`, 'g'))].map((match) => match[1]);
@@ -22,7 +24,8 @@ test('all navigation links resolve on the homepage', () => {
 });
 
 test('login links keep pointing to the existing production application', () => {
-  for (const html of [modern]) {
+  for (const file of pages) {
+    const html = readFileSync(resolve(root, file), 'utf8');
     const uiLinks = attributes(html, 'href').filter((href) => /\/ui(?:$|[/?#])/.test(href));
     assert.ok(uiLinks.length >= 1);
     assert.ok(uiLinks.every((href) => href === 'https://www.poctconnect.nl/ui'));
@@ -41,30 +44,49 @@ test('the build contains only the modern design and no comparison link', () => {
   const styles = attributes(modern, 'href').filter((href) => href.endsWith('.css'));
   assert.ok(styles.length > 0);
   for (const css of styles) {
-    assert.doesNotMatch(readFileSync(resolve(root, css.slice(1)), 'utf8'), /\\.mdl-layout/);
+    assert.doesNotMatch(
+      readFileSync(resolve(root, css.slice(base.length + 1)), 'utf8'),
+      /\\.mdl-layout/,
+    );
   }
 });
 
-test('local assets exist and images have an alt attribute', () => {
-  for (const html of [modern]) {
-    for (const src of attributes(html, 'src').filter((src) => src.startsWith('/'))) {
-      assert.ok(existsSync(resolve(root, src.slice(1))), `Missing asset ${src}`);
+test('all generated pages and styles resolve local links under the deployment path', () => {
+  const files = readdirSync(root, { recursive: true });
+  for (const file of files.filter((name) => /\.(html|css)$/.test(name))) {
+    const source = readFileSync(resolve(root, file), 'utf8');
+    const page = new URL(base + '/' + file, 'https://example.test');
+    const resources = [...source.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map((match) => match[1]);
+    if (file.endsWith('.html')) {
+      resources.push(...attributes(source, 'src'), ...attributes(source, 'href'));
+      for (const image of source.matchAll(/<img\b[^>]*>/g)) {
+        assert.match(image[0], /\balt="[^"]+"/, file);
+      }
     }
-  }
-  for (const image of modern.matchAll(/<img\b[^>]*>/g)) {
-    assert.match(image[0], /\balt="[^"]+"/, 'Meaningful images need alt text');
+    for (const value of resources) {
+      const url = new URL(value, page);
+      if (url.origin !== page.origin) continue;
+      const message = file + ' → ' + value;
+      assert.ok(url.pathname.startsWith(base + '/'), message);
+      const path = url.pathname.slice(base.length + 1);
+      const target = resolve(root, path + (url.pathname.endsWith('/') ? 'index.html' : ''));
+      assert.ok(existsSync(target), message);
+      if (url.hash)
+        assert.ok(
+          attributes(readFileSync(target, 'utf8'), 'id').includes(url.hash.slice(1)),
+          message,
+        );
+    }
   }
 });
 
 test('contact separates enquiries and support without forms or old postal details', () => {
-  for (const html of [modern]) {
-    assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b/i);
-    assert.doesNotMatch(html, /Postbus\s+9|2360\s+AA\s+Warmond|Postadres/i);
-    assert.match(html, /href="mailto:info@nextdrive.nl"/);
-    assert.match(html, /href="mailto:servicedesk@nextdrive.nl"/);
-    assert.match(html, /href="tel:\+31850653742"/);
-    assert.match(html, /href="tel:\+31851301639"/);
-  }
+  assert.doesNotMatch(modern, /<form\b|<input\b|<textarea\b/i);
+  assert.doesNotMatch(modern, /Postbus\s+9|2360\s+AA\s+Warmond|Postadres/i);
+  assert.match(modern, /href="mailto:info@nextdrive.nl"/);
+  assert.match(modern, /href="mailto:servicedesk@nextdrive.nl"/);
+  assert.match(modern, /href="tel:\+31850653742"/);
+  assert.match(modern, /href="tel:\+31851301639"/);
   const general = modern.match(
     /<article\b[^>]*aria-labelledby="contact-algemeen-title"[\s\S]*?<\/article>/,
   )?.[0];
@@ -88,7 +110,7 @@ test('bridge routes retain their handbook links, anchors and images', () => {
     'cudy-wr3000': ['Bridge'],
   };
 
-  assert.ok(attributes(modern, 'href').includes('/bridge'));
+  assert.ok(attributes(modern, 'href').includes(base + '/bridge/'));
   for (const [route, sections] of Object.entries(routes)) {
     const html = readFileSync(resolve(root, route, 'index.html'), 'utf8');
     const links = attributes(html, 'href');
@@ -98,24 +120,20 @@ test('bridge routes retain their handbook links, anchors and images', () => {
     );
 
     assert.equal((html.match(/<h1\b/g) || []).length, 1, route);
-    assert.ok(links.includes('/#ondersteuning'), route);
+    assert.ok(links.includes(base + '/#ondersteuning'), route);
     for (const link of links.filter((href) => href.startsWith('#'))) {
       assert.ok(ids.includes(link.slice(1)), `${route}: missing anchor ${link}`);
     }
     assert.ok(
-      imageSources.some((src) => src.startsWith('/media/bridges/')),
+      imageSources.some((src) => src.startsWith(base + '/media/bridges/')),
       route,
     );
-    for (const image of imageSources.filter((src) => src.startsWith('/'))) {
-      assert.ok(existsSync(resolve(root, image.slice(1))), `Missing image ${image}`);
-    }
-
     if (route === 'bridge') {
       for (const model of Object.keys(routes).slice(1)) {
-        assert.ok(links.includes(`/${model}`), `Missing link to ${model}`);
+        assert.ok(links.includes(`${base}/${model}/`), `Missing link to ${model}`);
       }
     } else {
-      assert.ok(links.includes('/bridge'), route);
+      assert.ok(links.includes(base + '/bridge/'), route);
       for (const id of sections) {
         assert.ok(links.includes(`#${id}`) && ids.includes(id), `${route}: missing section ${id}`);
       }

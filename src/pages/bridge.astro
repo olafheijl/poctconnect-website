@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../paths';
 import BridgeLayout from '../layouts/BridgeLayout.astro';
 import Icon from '../components/modern/Icon.astro';
 import { bridges } from '../data/bridges';
@@ -13,9 +14,9 @@ import { bridges } from '../data/bridges';
     <ul class="bridge-cards">
       {bridges.map((bridge) => (
         <li>
-          <a class="bridge-card" href={`/${bridge.slug}`}>
+          <a class="bridge-card" href={sitePath(`/${bridge.slug}/`)}>
             <img
-              src={`/media/bridges/${bridge.slug}.webp`}
+              src={sitePath(`/media/bridges/${bridge.slug}.webp`)}
               alt={`${bridge.name} bridge`}
               width="960"
               height="960"

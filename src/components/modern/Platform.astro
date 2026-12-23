@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '../../paths';
 import content from '../../data/modern-home.json';
 import Icon from './Icon.astro';
 ---
@@ -30,7 +31,7 @@ import Icon from './Icon.astro';
       <div class="image-index">IN DE PRAKTIJK</div>
       <img
         class="instrument-large"
-        src="/media/images/poct1.jpg"
+        src={sitePath('/media/images/poct1.jpg')}
         alt="QuikRead go point of care instrument"
         width="575"
         height="477"
@@ -43,7 +44,7 @@ import Icon from './Icon.astro';
           <strong>Direct verbonden.</strong>
         </span>
         <img
-          src="/media/images/poct2.png"
+          src={sitePath('/media/images/poct2.png')}
           alt="Point of care instrument met testbuisjes"
           width="890"
           height="380"

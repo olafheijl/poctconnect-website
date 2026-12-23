@@ -1,44 +1,39 @@
-# POCT Connect — Astro
+# poctConnect
 
-Branch `design/modern-homepage` bevat uitsluitend de moderne publieke homepage.
-De oorspronkelijke reconstructie blijft beschikbaar op de aparte branch
-`develop/astro-homepage`. Geen publicatie of wijzigingen aan de live website of DNS.
+Astro bouwt de publieke homepage, het bridgeoverzicht en drie handleidingen als statische HTML. De login verwijst naar de bestaande applicatie op https://www.poctconnect.nl/ui.
 
-```sh
-npm ci
-npm run dev
-```
+## Publiceren via GitHub Pages
 
-Open het Local- of Network-adres dat Astro toont. De ontwikkel- en previewserver
-zijn ook bereikbaar op het lokale netwerk. Stoppen kan met Ctrl+C.
+1. Kies in de repository **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+2. Open **Actions → GitHub Pages → Run workflow** en kies **main**.
+3. Na een geslaagde build en controle toont de stap **deploy** het webadres.
 
-Login blijft naar `https://www.poctconnect.nl/ui` verwijzen. Er is geen contactformulier.
-Algemene vragen en demo’s gaan naar info@nextdrive.nl / 085 065 37 42.
-Bestaande klanten met vragen of ondersteuning gaan naar de servicedesk:
-servicedesk@nextdrive.nl / 085 130 16 39. Het kantooradres blijft behouden.
+De workflow publiceert alleen `dist/`. Start hem opnieuw voor elke release. Een push naar main zet de site dus niet automatisch online. GitHub levert het basispad voor de projectsite of een ingesteld eigen domein. De workflow wijzigt geen DNS-instellingen.
 
-## Controles
+## Lokaal werken
+
+Gebruik Node.js 24 en npm. Start met `npm ci` en `npm run dev`. Astro toont het lokale adres.
 
 ```sh
+npm run format:check
 npm run check
 npm run build
 npm test
-npm run format:check
+npm run preview
 ```
 
-In een sandbox zonder schrijfbare gebruikersconfiguratie:
-`ASTRO_TELEMETRY_DISABLED=1` voor Astro-commando's.
+De tests lezen de laatste build uit `dist/`. Test het GitHub-projectpad lokaal met de volgende commando’s in een POSIX-shell.
 
-## Structuur
+```sh
+export PAGES_BASE=/poctconnect-website
+npm run build && npm test
+npm run preview
+```
 
-- `src/pages/index.astro`: de publieke homepage
-- `src/components/modern/`: secties en herbruikbare componenten
-- `src/layouts/ModernLayout.astro`: documentstructuur
-- `src/styles/modern.css`: tokens, layout en responsive stijlen
-- `src/data/modern-home.json`: inhoud en navigatie voor toekomstig CMS-beheer
-- `public/`: lokaal opgeslagen publieke afbeeldingen
-- `tests/site.test.mjs`: controles op navigatie, assets en contactroutes
+## Beheer
 
-Zie [ontwerp en beperkingen](docs/modern-ontwerp.md).
-[Inventarisatie](docs/inventarisatie.md) is een historisch brondocument.
-De recente wijzigingen moeten nog met een volledige build en in de browser worden gecontroleerd.
+- Bewerk de homepage, navigatie, klantlogo’s en contactgegevens in `src/data/modern-home.json`.
+- Beheer de modellen in `src/data/bridges.ts` en de instructies in `src/data/bridge-guides/`.
+- Plaats publieke media in `public/`. Gebruik `sitePath()` voor lokale absolute paden in Astro. CSS-paden verwerkt Vite. De handleidingen gebruiken relatieve paden vanaf de modelmap.
+- De pagina’s staan in `src/pages/`, de onderdelen in `src/components/modern/` en de gedeelde stijlen in `src/styles/`.
+- [Historische inventarisatie](docs/inventarisatie.md) beschrijft de oorspronkelijke website.

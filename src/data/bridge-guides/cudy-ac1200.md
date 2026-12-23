@@ -9,7 +9,7 @@ Sluit de kabels van links naar rechts aan:
 3. **WAN-poort.** Sluit de netwerkkabel van de praktijk aan. Bij gebruik van wifi blijft deze poort leeg.
 4. **USB-poort.** Deze poort blijft leeg.
 
-<img src="/media/bridges/cudy-ac1200-aansluiting.webp" alt="Cudy AC1200 met de aansluitingen voor voeding, LAN, WAN en USB" width="1200" height="1200" loading="lazy">
+<img src="../media/bridges/cudy-ac1200-aansluiting.webp" alt="Cudy AC1200 met de aansluitingen voor voeding, LAN, WAN en USB" width="1200" height="1200" loading="lazy">
 
 <h2 id="Storingen">Storingen oplossen</h2>
 

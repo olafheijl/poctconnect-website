@@ -5,7 +5,9 @@ import Icon from './Icon.astro';
 
 <section class="audience-routes" aria-labelledby="audience-title">
   <div class="container">
-    <h2 class="sr-only" id="audience-title">{content.audiences.title}</h2>
+    <h2 class="sr-only" id="audience-title">
+      {content.audiences.title}
+    </h2>
     <div class="audience-grid">
       {content.audiences.items.map((item) => (
         <a class="audience-route" href={item.href}>
