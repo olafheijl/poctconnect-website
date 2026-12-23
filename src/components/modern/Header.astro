@@ -48,6 +48,20 @@ const homeLink = (href: string) => (homePage || !href.startsWith('#') ? href : `
   const button = document.querySelector<HTMLButtonElement>('.menu-toggle-modern');
   const menu = document.querySelector<HTMLElement>('#mobile-menu');
   if (button && menu) {
+    const header = button.closest('header');
+    let lastY = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!header) return;
+        const y = Math.max(0, window.scrollY);
+        if (y > header.offsetHeight && Math.abs(y - lastY) < 6) return;
+        header.classList.toggle('is-hidden', menu.hidden && y > header.offsetHeight && y > lastY);
+        lastY = y;
+      },
+      { passive: true },
+    );
+
     function closeMenu() {
       if (menu && button) {
         menu.hidden = true;

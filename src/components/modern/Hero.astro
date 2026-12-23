@@ -7,10 +7,6 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
 <section class="hero" id="home" aria-labelledby="hero-title">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="status-dot"></span>
-        {content.hero.eyebrow}
-      </p>
       <h1 id="hero-title">
         {content.hero.titleLead}
         <br />
@@ -72,7 +68,6 @@ const numberFormat = new Intl.NumberFormat('nl-NL');
                   {numberFormat.format(stat.value)}
                 </span>
               </span>
-              {stat.note && <span class="stat-note">{stat.note}</span>}
             </dd>
           </div>
         ))}

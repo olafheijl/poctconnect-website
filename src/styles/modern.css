@@ -255,6 +255,9 @@ h3 {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
+.site-header.is-hidden:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
 .header-inner {
   display: flex;
   align-items: center;
@@ -339,10 +342,6 @@ h3 {
 .hero-copy {
   position: relative;
   z-index: 1;
-}
-.hero .eyebrow {
-  color: var(--mint);
-  font-size: 12px;
 }
 .status-dot {
   width: 7px;
@@ -485,13 +484,6 @@ h3 {
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.045em;
   white-space: nowrap;
-}
-.stat-note {
-  display: block;
-  margin-top: 5px;
-  color: #cad9d4;
-  font-size: 12px;
-  line-height: 1.4;
 }
 .hero-stats-date {
   margin-top: 14px;
@@ -846,19 +838,6 @@ h3 {
   width: 100%;
   height: auto;
   margin: auto;
-}
-.diagram-original-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 18px 24px;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.diagram-original-link:hover {
-  background: #e4ede6;
 }
 summary {
   cursor: pointer;
@@ -1365,10 +1344,6 @@ blockquote p + p {
   .hero h1 {
     font-size: clamp(37px, 8.5vw, 53px);
   }
-  .hero .eyebrow {
-    font-size: 12px;
-    letter-spacing: 0.11em;
-  }
   .hero-intro {
     margin-block: 18px 20px;
     font-size: 16px;
@@ -1500,6 +1475,7 @@ blockquote p + p {
 }
 /* Optical links */
 .site-header {
+  transition: transform 320ms ease-in-out;
   background: #f9fffcf2;
   backdrop-filter: blur(18px);
 }

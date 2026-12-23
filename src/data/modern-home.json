@@ -1,6 +1,5 @@
 {
   "hero": {
-    "eyebrow": "Connectiviteit voor decentrale diagnostiek",
     "title": "Decentrale point of care instrumenten veilig elektronisch verbonden",
     "intro": "Verbind POCT-instrumenten op externe locaties met uw middleware en LIS. Ontdek wat poctConnect voor uw laboratorium kan betekenen.",
     "action": "Vraag een demo aan",
@@ -26,8 +25,7 @@
       {
         "value": 3300,
         "qualifier": "In totaal",
-        "label": "Gebruikersaccounts",
-        "note": "Inclusief oude en gedeelde accounts."
+        "label": "Gebruikersaccounts"
       }
     ],
     "statsAsOf": {
@@ -75,7 +73,7 @@
     "compatibility": "Welke koppelingen mogelijk zijn, bespreken we aan de hand van uw instrumenten, middleware en bestaande omgeving."
   },
   "benefits": {
-    "eyebrow": "04 / Waarom poctConnect",
+    "eyebrow": "Waarom poctConnect",
     "title": "Verbinding die verder gaat.",
     "items": [
       {
@@ -105,7 +103,7 @@
     ]
   },
   "testimonial": {
-    "eyebrow": "05 / Uit de praktijk",
+    "eyebrow": "Uit de praktijk",
     "title": "Wat anderen zeggen over poctConnect",
     "paragraphs": [
       "\"Het Praktijklab staat voor point of care testing in de huisartsenpraktijk. Essentieel hierbij is een veilige en stabiele koppeling tussen de point of care apparatuur bij onze huisartsen, ons laboratorium en het informatiesysteem van de huisarts.",
@@ -137,7 +135,7 @@
     }
   ],
   "faq": {
-    "eyebrow": "06 / Goed om te weten",
+    "eyebrow": "Goed om te weten",
     "title": "Veelgestelde vragen",
     "items": [
       {
@@ -167,7 +165,7 @@
     ]
   },
   "contact": {
-    "eyebrow": "07 / Contact",
+    "eyebrow": "Contact",
     "title": "Laten we de verbinding maken.",
     "intro": "Heeft u een algemene vraag, wilt u een demo aanvragen of heeft u ondersteuning nodig? Kies hieronder het juiste contactpunt.",
     "email": "info@nextdrive.nl",
