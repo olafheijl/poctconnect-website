@@ -1,4 +1,7 @@
 export const iconPaths = {
+  exchange: 'M3 7h18l-4-4M21 17H3l4 4',
+  wrench: 'M21 6a6 6 0 0 1-7.5 7.5L6 21a2.1 2.1 0 0 1-3-3l7.5-7.5A6 6 0 0 1 18 3l-4 4 3 3z',
+  quality: 'M9 3H4v18h16V3h-5M9 2h6v4H9zM8 13l3 3 5-6',
   arrow: 'M5 12h14m-6-6 6 6-6 6',
   results: 'M8 3H5v18h14V3h-3M9 2h6v4H9zM8 11h8M8 15h5',
   identity: 'M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 21v-3a7 7 0 0 1 14 0v3M17 9h5m-2-2v4',

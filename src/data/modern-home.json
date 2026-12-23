@@ -90,8 +90,20 @@
         "icon": "instrument"
       },
       {
-        "title": "Gekoppeld met labsystemen",
+        "title": "Bidirectionele labkoppeling",
+        "icon": "exchange"
+      },
+      {
+        "title": "Installatie en beheer uit handen",
+        "icon": "wrench"
+      },
+      {
+        "title": "Schaalbaar over meerdere locaties",
         "icon": "network"
+      },
+      {
+        "title": "Instellen kwaliteitscontroles met lotnummers",
+        "icon": "quality"
       }
     ]
   },
