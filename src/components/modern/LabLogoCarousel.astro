@@ -1,21 +1,34 @@
 ---
 import content from '../../data/modern-home.json';
+
+const options = [
+  ['slide', '1 · Schuivend'],
+  ['all', '2 · Vijf vast'],
+  ['three', '3 · Drie vast'],
+  ['white', '4 · Drie wit'],
+];
+const logos = content.logos;
+const featured = ['Unilabs', 'Maasziekenhuis Pantein', 'Meander Medisch Centrum'];
 ---
 
-<div class="lab-logos">
-  <div class="lab-rotator" data-logo-rotator aria-label="Logo’s van laboratoria">
-    <p class="sr-only">{content.logos.map((logo) => logo.alt).join(', ')}</p>
-    <div class="lab-logo-stage">
-      {content.logos.map((logo, index) => (
-        <div class="lab-logo-slide" data-logo-slide hidden={index !== 0}>
-          <img
-            src={logo.src}
-            alt={logo.alt}
-            width="260"
-            height="100"
-            loading="eager"
-            decoding="async"
-          />
+<div class="labs" data-mode="all" id="lablogos">
+  <div class="choices" role="group" aria-label="Weergave van de lablogo’s" hidden>
+    {options.map(([mode, label]) => (
+      <button type="button" data-choice={mode} aria-pressed={mode === 'all'}>
+        {label}
+      </button>
+    ))}
+  </div>
+  <div class="stage">
+    <div class="track">
+      {[...logos, ...logos].map((logo, i) => (
+        <div
+          class="slot"
+          aria-hidden={i >= logos.length ? 'true' : undefined}
+          data-featured={featured.includes(logo.alt)}
+          style={{ order: featured.indexOf(logo.alt) }}
+        >
+          <img src={logo.src} alt={logo.alt} width="260" height="100" />
         </div>
       ))}
     </div>
@@ -23,67 +36,153 @@ import content from '../../data/modern-home.json';
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-logo-rotator]').forEach((root) => {
-    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-logo-slide]'));
-    if (slides.length < 2) return;
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const animationOptions = { duration: 320, easing: 'ease-in-out' };
-
-    let current = 0;
-    let animation: Animation | undefined;
-    let timer: number | undefined;
-
-    function stop() {
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-      animation?.cancel();
-      animation = undefined;
-    }
-
-    function showNextLogo() {
-      slides[current].hidden = true;
-      current = (current + 1) % slides.length;
-      slides[current].hidden = false;
-    }
-
-    function advance() {
-      const outgoing = slides[current];
-      if (reducedMotion.matches || typeof outgoing.animate !== 'function') {
-        showNextLogo();
-        return;
-      }
-
-      animation = outgoing.animate(
-        [
-          { opacity: 1, transform: 'translateX(0)' },
-          { opacity: 0, transform: 'translateX(-48px)' },
-        ],
-        { ...animationOptions, fill: 'forwards' },
+  const labs = document.querySelector<HTMLElement>('#lablogos');
+  if (labs) {
+    const buttons = labs.querySelectorAll<HTMLButtonElement>('[data-choice]');
+    function select(mode: string) {
+      if (!labs) return;
+      labs.dataset.mode = mode;
+      buttons.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.choice === mode)),
       );
-      animation.onfinish = () => {
-        showNextLogo();
-        animation?.cancel();
-        animation = slides[current].animate(
-          [
-            { opacity: 0, transform: 'translateX(48px)' },
-            { opacity: 1, transform: 'translateX(0)' },
-          ],
-          animationOptions,
-        );
-      };
     }
-
-    function start() {
-      stop();
-      if (document.hidden) return;
-      timer = window.setInterval(advance, 4000);
-    }
-
-    reducedMotion.addEventListener('change', start);
-    document.addEventListener('visibilitychange', start);
-    window.addEventListener('pagehide', stop);
-    window.addEventListener('pageshow', start);
-    start();
-  });
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => select(button.dataset.choice!)),
+    );
+    select(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'all' : 'slide');
+    labs.querySelector<HTMLElement>('.choices')!.hidden = false;
+  }
 </script>
+
+<style>
+  .labs {
+    margin-top: clamp(42px, 6vw, 80px);
+    scroll-margin-top: 24px;
+  }
+  .choices:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    border: 1px solid #9dbab0;
+    background: transparent;
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 9px 18px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--ink);
+  }
+  button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+  }
+  .stage {
+    margin-top: clamp(34px, 5vw, 70px);
+    mix-blend-mode: multiply;
+    overflow: hidden;
+  }
+  .track {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+  }
+  .slot {
+    flex: 0 0 20%;
+    display: grid;
+    place-items: center;
+  }
+  img {
+    width: 86%;
+    height: clamp(54px, 8vw, 100px);
+    object-fit: contain;
+  }
+  .slot[aria-hidden],
+  .labs:is([data-mode='three'], [data-mode='white']) .slot:not([data-featured='true']) {
+    display: none;
+  }
+  .labs:not([data-mode='three'], [data-mode='white']) .slot {
+    order: 0 !important;
+  }
+  .labs:not([data-mode='all']) .slot {
+    flex-basis: calc(100% / 3);
+  }
+  .labs:not([data-mode='all']) img {
+    width: min(74%, 260px);
+  }
+  [data-mode='slide'] .stage {
+    mask-image: linear-gradient(90deg, transparent, black 6% 94%, transparent);
+  }
+  [data-mode='slide'] .track {
+    width: calc(1000% / 3);
+    animation: roll 20s ease-in-out infinite;
+  }
+  [data-mode='slide'] .track .slot {
+    display: grid;
+    flex-basis: 10%;
+  }
+  @keyframes roll {
+    0%,
+    12% {
+      transform: translateX(-50%);
+    }
+    20%,
+    32% {
+      transform: translateX(-40%);
+    }
+    40%,
+    52% {
+      transform: translateX(-30%);
+    }
+    60%,
+    72% {
+      transform: translateX(-20%);
+    }
+    80%,
+    92% {
+      transform: translateX(-10%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  :global(.testimonial:has(#lablogos[data-mode='white'])) {
+    background: linear-gradient(
+      to top,
+      var(--ink-deep) 0 calc(clamp(72px, 8vw, 120px) + clamp(54px, 8vw, 100px) + 16px),
+      #f0f2e9 0
+    );
+  }
+  [data-mode='white'] .stage {
+    mix-blend-mode: screen;
+  }
+  [data-mode='white'] img {
+    background: white;
+    filter: grayscale(1) invert(1) brightness(4) contrast(1.3);
+  }
+  @media (max-width: 600px) {
+    .choices:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    button {
+      padding-inline: 4px;
+      font-size: 13px;
+    }
+    [data-mode='all'] .track {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    [data-mode='all'] .slot {
+      flex-basis: 33.333%;
+    }
+    .labs .track img {
+      width: 85%;
+    }
+  }
+</style>
