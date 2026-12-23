@@ -9,7 +9,7 @@ if (!isIconName(name)) throw new Error(`Unknown icon in content: ${name}`);
 ---
 
 <svg
-  class={className}
+  class:list={[className, { 'link-arrow': name === 'arrow' }]}
   width="24"
   height="24"
   viewBox="0 0 24 24"
