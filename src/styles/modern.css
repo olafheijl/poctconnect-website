@@ -1504,7 +1504,7 @@ blockquote p + p {
   backdrop-filter: blur(18px);
 }
 .hero {
-  background: radial-gradient(ellipse at 87% 30%, #06403f, transparent 47%), #012826;
+  background: radial-gradient(ellipse at 0% 15%, #084340, transparent 48%), #012826;
   isolation: isolate;
 }
 .hero h1 {
